@@ -1,0 +1,167 @@
+.essay-diagram {
+  width: 75%;
+  margin: 1.75rem auto;
+}
+
+.essay-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .5rem;
+}
+
+.representation-demo {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: .5rem;
+  box-sizing: border-box;
+  font-family: "DM Sans", sans-serif;
+  margin: 1.75rem 0;
+  min-inline-size: 0;
+  padding: 1rem;
+  position: relative;
+}
+
+.representation-demo > legend {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: .5rem;
+  padding: 0;
+}
+
+.representation-demo > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.representation-choices {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+}
+
+.representation-choices label {
+  align-items: center;
+  border: 1px solid var(--color-control-border);
+  color: var(--color-accent-hover);
+  background: var(--color-background);
+  border-radius: 2rem;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: .9rem;
+  min-height: 44px;
+  padding: 0 .75rem;
+}
+
+#representation-sequence:checked ~ .representation-choices label[for$="sequence"],
+#representation-grouped:checked ~ .representation-choices label[for$="grouped"],
+#representation-matrix:checked ~ .representation-choices label[for$="matrix"] {
+  background: var(--color-accent-hover);
+  color: var(--color-surface);
+  border-color: var(--color-accent-hover);
+}
+
+#representation-sequence:focus-visible ~ .representation-choices label[for$="sequence"],
+#representation-grouped:focus-visible ~ .representation-choices label[for$="grouped"],
+#representation-matrix:focus-visible ~ .representation-choices label[for$="matrix"] {
+  outline: 3px solid #985b39;
+  outline-offset: 2px;
+}
+
+.representation-view {
+  display: none;
+  margin-top: .75rem;
+}
+
+#representation-sequence:checked ~ .representation-sequence,
+#representation-grouped:checked ~ .representation-grouped,
+#representation-matrix:checked ~ .representation-matrix {
+  display: block;
+}
+
+.representation-objects {
+  display: grid;
+  min-height: 16.5rem;
+  align-content: center;
+  align-items: center;
+  justify-items: center;
+}
+
+.representation-sequence .representation-objects {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem .125rem;
+}
+
+.representation-grouped .representation-objects,
+.representation-matrix .representation-objects {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.representation-column {
+  align-items: center;
+  display: grid;
+  font-size: .9rem;
+  grid-template-rows: repeat(3, 4rem);
+  justify-items: center;
+  padding: .25rem 0;
+  width: 100%;
+}
+
+.representation-grouped .representation-column {
+  background: var(--shape-tint);
+  border: 1px solid var(--shape-color);
+  border-radius: .65rem;
+}
+
+.representation-matrix .representation-column {
+  grid-template-rows: 1.5rem repeat(3, 4rem);
+}
+
+.representation-matrix .representation-cell {
+  border-bottom: 1px solid var(--color-control-border);
+  display: grid;
+  height: 100%;
+  place-items: center;
+  width: 100%;
+}
+
+.representation-shape {
+  align-items: center;
+  aspect-ratio: 1;
+  background: var(--shape-color);
+  color: #fffcf7;
+  display: flex;
+  font-weight: 700;
+  justify-content: center;
+  width: clamp(2rem, 8vw, 3rem);
+}
+
+.representation-blue { --shape-color: #486777; --shape-tint: #e8edef; }
+.representation-rust { --shape-color: #985b39; --shape-tint: #f0e5db; }
+.representation-green { --shape-color: #355844; --shape-tint: #e5ebdf; }
+.representation-circle { border-radius: 50%; }
+.representation-square { border-radius: .2rem; }
+.representation-triangle {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  padding-top: .45rem;
+  box-sizing: border-box;
+}
+
+.representation-demo .representation-count,
+.representation-demo .representation-note {
+  font-size: .9rem;
+  margin: .75rem 0 0;
+}
+
+.representation-demo .representation-count { color: var(--color-text-secondary); }
+.representation-demo .representation-note {
+  padding-top: .75rem;
+  border-top: 1px solid var(--color-border);
+}
