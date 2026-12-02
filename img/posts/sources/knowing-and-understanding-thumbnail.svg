@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="432" viewBox="0 0 768 432">
+<title>The same knowledge, organized differently</title>
+<rect width="768" height="432" fill="#f6f2ea"/>
+<rect x="32" y="52" width="272" height="328" rx="28" fill="#fffcf7" stroke="#d9d9ce" stroke-width="4"/>
+<rect x="464" y="52" width="272" height="328" rx="28" fill="#e5ebdf" stroke="#49634e" stroke-width="4"/>
+<g fill="none" stroke="#985b39" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M338 216h91m-23-23 23 23-23 23"/></g>
+<g fill="#486777"><circle cx="86" cy="119" r="18"/><rect x="201" y="235" width="36" height="36" rx="4"/><path d="m145 191 21 37h-42Z"/></g>
+<g fill="#985b39"><circle cx="249" cy="162" r="18"/><rect x="109" y="296" width="36" height="36" rx="4"/><path d="m85 221 21 37H64Z"/></g>
+<g fill="#355844"><circle cx="150" cy="137" r="18"/><rect x="63" y="164" width="36" height="36" rx="4"/><path d="m248 301 21 37h-42Z"/></g>
+<g stroke="#a4b09e" stroke-width="3"><path d="M490 179h220M490 260h220"/></g>
+<g fill="#486777"><circle cx="527" cy="133" r="18"/><rect x="509" y="201" width="36" height="36" rx="4"/><path d="m527 291 21 37h-42Z"/></g>
+<g fill="#985b39"><circle cx="600" cy="133" r="18"/><rect x="582" y="201" width="36" height="36" rx="4"/><path d="m600 291 21 37h-42Z"/></g>
+<g fill="#355844"><circle cx="673" cy="133" r="18"/><rect x="655" y="201" width="36" height="36" rx="4"/><path d="m673 291 21 37h-42Z"/></g>
+</svg>

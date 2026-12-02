@@ -1,5 +1,6 @@
 .essay-diagram {
-  margin: 1.75rem 0;
+  width: 75%;
+  margin: 1.75rem auto;
 }
 
 .essay-diagram img {
@@ -10,9 +11,9 @@
 }
 
 .representation-demo {
-  background: #303030;
-  color: #fff;
-  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
   border-radius: .5rem;
   box-sizing: border-box;
   font-family: "DM Sans", sans-serif;
@@ -24,8 +25,9 @@
 
 .representation-demo > legend {
   float: left;
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
   margin-bottom: .5rem;
   padding: 0;
 }
@@ -46,7 +48,9 @@
 
 .representation-choices label {
   align-items: center;
-  border: 1px solid transparent;
+  border: 1px solid var(--color-control-border);
+  color: var(--color-accent-hover);
+  background: var(--color-background);
   border-radius: 2rem;
   cursor: pointer;
   display: inline-flex;
@@ -58,14 +62,15 @@
 #representation-sequence:checked ~ .representation-choices label[for$="sequence"],
 #representation-grouped:checked ~ .representation-choices label[for$="grouped"],
 #representation-matrix:checked ~ .representation-choices label[for$="matrix"] {
-  background: #202020;
-  border-color: #aaa;
+  background: var(--color-accent-hover);
+  color: var(--color-surface);
+  border-color: var(--color-accent-hover);
 }
 
 #representation-sequence:focus-visible ~ .representation-choices label[for$="sequence"],
 #representation-grouped:focus-visible ~ .representation-choices label[for$="grouped"],
 #representation-matrix:focus-visible ~ .representation-choices label[for$="matrix"] {
-  outline: 2px solid #fff;
+  outline: 3px solid #985b39;
   outline-offset: 2px;
 }
 
@@ -110,7 +115,7 @@
 }
 
 .representation-grouped .representation-column {
-  background: #363636;
+  background: var(--shape-tint);
   border: 1px solid var(--shape-color);
   border-radius: .65rem;
 }
@@ -120,7 +125,7 @@
 }
 
 .representation-matrix .representation-cell {
-  border-bottom: 1px solid #646464;
+  border-bottom: 1px solid var(--color-control-border);
   display: grid;
   height: 100%;
   place-items: center;
@@ -131,16 +136,16 @@
   align-items: center;
   aspect-ratio: 1;
   background: var(--shape-color);
-  color: #14232d;
+  color: #fffcf7;
   display: flex;
   font-weight: 700;
   justify-content: center;
   width: clamp(2rem, 8vw, 3rem);
 }
 
-.representation-blue { --shape-color: #7398be; }
-.representation-amber { --shape-color: #d1a055; }
-.representation-green { --shape-color: #7daa97; }
+.representation-blue { --shape-color: #486777; --shape-tint: #e8edef; }
+.representation-rust { --shape-color: #985b39; --shape-tint: #f0e5db; }
+.representation-green { --shape-color: #355844; --shape-tint: #e5ebdf; }
 .representation-circle { border-radius: 50%; }
 .representation-square { border-radius: .2rem; }
 .representation-triangle {
@@ -155,8 +160,8 @@
   margin: .75rem 0 0;
 }
 
-.representation-demo .representation-count { color: #d0d0d0; }
+.representation-demo .representation-count { color: var(--color-text-secondary); }
 .representation-demo .representation-note {
   padding-top: .75rem;
-  border-top: 1px solid #646464;
+  border-top: 1px solid var(--color-border);
 }

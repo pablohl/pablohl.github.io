@@ -27,7 +27,7 @@
 	<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<script src="/js/post-actions.js" defer></script>
-	<link rel="stylesheet" href="/css/knowing-and-understanding.css">
+	<link rel="stylesheet" href="/css/knowing-and-understanding.css?v=20261201figures">
 	<link rel="canonical" href="https://pablohl.github.io/posts/the-work-between-knowing-and-understanding/">
 <!-- social-preview:start -->
 <meta property="og:image" content="https://pablohl.github.io/img/posts/social/the-work-between-knowing-and-understanding.jpg">
@@ -76,7 +76,7 @@
                 <p>The other might use it to generate architectures, exploring what they would design if maintainability were their starting point.</p>
                 <p>Neither has introduced new information. Yet the second approach may reveal possibilities that the first did not consider.</p>
                 <p>The difference lies in the function the principle performs in their reasoning.</p>
-                <figure class="essay-diagram"><img src="/img/posts/the-work-between-knowing-and-understanding-maintainability.webp" width="1200" height="1100" alt="Maintainability as an evaluator selects B from existing designs A, B, and C. As a generator, it is the starting point for new designs D, E, and F." loading="lazy" decoding="async"></figure>
+                <figure class="essay-diagram"><img src="/img/posts/the-work-between-knowing-and-understanding-maintainability.webp?v=20261201editorial" width="1310" height="1201" alt="Maintainability as an evaluator selects B from existing designs A, B, and C. As a generator, it is the starting point for new designs D, E, and F." loading="lazy" decoding="async"></figure>
                 <p>For example, consider what happens when we make an implicit consideration explicit. Maintainability might already influence decisions about dependencies, testing, and architecture. But representing it independently allows us to examine how it relates to those decisions, rather than considering it only within each of them.</p>
                 <p>Consider another variation: changing when the concept enters the reasoning process. Considering maintainability before generating a design may produce different possibilities than considering it afterward.</p>
                 <p>The knowledge remains the same. Its organization changes.</p>
@@ -97,14 +97,14 @@
                 <div class="representation-view representation-sequence">
                 <div class="representation-objects">
                 <span class="representation-shape representation-blue representation-circle" role="img" aria-label="A, blue circle">A</span>
-                <span class="representation-shape representation-amber representation-circle" role="img" aria-label="B, amber circle">B</span>
+                <span class="representation-shape representation-rust representation-circle" role="img" aria-label="B, rust circle">B</span>
                 <span class="representation-shape representation-blue representation-square" role="img" aria-label="C, blue square">C</span>
                 <span class="representation-shape representation-green representation-circle" role="img" aria-label="D, green circle">D</span>
-                <span class="representation-shape representation-amber representation-square" role="img" aria-label="E, amber square">E</span>
+                <span class="representation-shape representation-rust representation-square" role="img" aria-label="E, rust square">E</span>
                 <span class="representation-shape representation-green representation-square" role="img" aria-label="F, green square">F</span>
                 <span class="representation-shape representation-blue representation-triangle" role="img" aria-label="G, blue triangle">G</span>
                 <span class="representation-shape representation-green representation-triangle" role="img" aria-label="H, green triangle">H</span>
-                <span class="representation-shape representation-amber representation-triangle" role="img" aria-label="I, amber triangle">I</span>
+                <span class="representation-shape representation-rust representation-triangle" role="img" aria-label="I, rust triangle">I</span>
                 </div>
                 <p class="representation-count">9 objects · 3 colors · 3 shapes · No new information</p>
                 <p class="representation-note">The individual objects are visible, but identifying their shared properties requires comparison.</p>
@@ -116,10 +116,10 @@
                 <span class="representation-shape representation-blue representation-square" role="img" aria-label="C, blue square">C</span>
                 <span class="representation-shape representation-blue representation-triangle" role="img" aria-label="G, blue triangle">G</span>
                 </div>
-                <div class="representation-column representation-amber">
-                <span class="representation-shape representation-amber representation-circle" role="img" aria-label="B, amber circle">B</span>
-                <span class="representation-shape representation-amber representation-square" role="img" aria-label="E, amber square">E</span>
-                <span class="representation-shape representation-amber representation-triangle" role="img" aria-label="I, amber triangle">I</span>
+                <div class="representation-column representation-rust">
+                <span class="representation-shape representation-rust representation-circle" role="img" aria-label="B, rust circle">B</span>
+                <span class="representation-shape representation-rust representation-square" role="img" aria-label="E, rust square">E</span>
+                <span class="representation-shape representation-rust representation-triangle" role="img" aria-label="I, rust triangle">I</span>
                 </div>
                 <div class="representation-column representation-green">
                 <span class="representation-shape representation-green representation-circle" role="img" aria-label="D, green circle">D</span>
@@ -138,11 +138,11 @@
                 <span class="representation-cell"><span class="representation-shape representation-blue representation-square" role="img" aria-label="C, blue square">C</span></span>
                 <span class="representation-cell"><span class="representation-shape representation-blue representation-triangle" role="img" aria-label="G, blue triangle">G</span></span>
                 </div>
-                <div class="representation-column representation-amber">
-                <strong>Amber</strong>
-                <span class="representation-cell"><span class="representation-shape representation-amber representation-circle" role="img" aria-label="B, amber circle">B</span></span>
-                <span class="representation-cell"><span class="representation-shape representation-amber representation-square" role="img" aria-label="E, amber square">E</span></span>
-                <span class="representation-cell"><span class="representation-shape representation-amber representation-triangle" role="img" aria-label="I, amber triangle">I</span></span>
+                <div class="representation-column representation-rust">
+                <strong>Rust</strong>
+                <span class="representation-cell"><span class="representation-shape representation-rust representation-circle" role="img" aria-label="B, rust circle">B</span></span>
+                <span class="representation-cell"><span class="representation-shape representation-rust representation-square" role="img" aria-label="E, rust square">E</span></span>
+                <span class="representation-cell"><span class="representation-shape representation-rust representation-triangle" role="img" aria-label="I, rust triangle">I</span></span>
                 </div>
                 <div class="representation-column representation-green">
                 <strong>Green</strong>
@@ -160,7 +160,7 @@
                 <h2 id="beyond-agreement">Beyond agreement</h2>
                 <p>Returning to the two people preparing a presentation, there can still be intellectual value in continuing their discussion.</p>
                 <p>Agreement tells us that they share a particular understanding. But it tells us little about the other understandings they might develop from the same knowledge.</p>
-                <figure class="essay-diagram"><img src="/img/posts/the-work-between-knowing-and-understanding-agreement.webp" width="1200" height="1080" alt="Current agreement is surrounded by six possible understandings. Each arranges the same three colored dots differently, representing the same underlying knowledge." loading="lazy" decoding="async"></figure>
+                <figure class="essay-diagram"><img src="/img/posts/the-work-between-knowing-and-understanding-agreement.webp?v=20261201editorial" width="1254" height="1254" alt="Current agreement is surrounded by six possible understandings. Each arranges the same three colored dots differently, representing the same underlying knowledge." loading="lazy" decoding="async"></figure>
                 <p>We tend to explore the limits of our knowledge by asking what we are missing.</p>
                 <p>But there are also limits imposed by how we organize what we already know.</p>
                 <p>Thinking together can help us explore both.</p>
