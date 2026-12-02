@@ -1,0 +1,162 @@
+.essay-diagram {
+  margin: 1.75rem 0;
+}
+
+.essay-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .5rem;
+}
+
+.representation-demo {
+  background: #303030;
+  color: #fff;
+  border: 0;
+  border-radius: .5rem;
+  box-sizing: border-box;
+  font-family: "DM Sans", sans-serif;
+  margin: 1.75rem 0;
+  min-inline-size: 0;
+  padding: 1rem;
+  position: relative;
+}
+
+.representation-demo > legend {
+  float: left;
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: .5rem;
+  padding: 0;
+}
+
+.representation-demo > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.representation-choices {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+}
+
+.representation-choices label {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: .9rem;
+  min-height: 44px;
+  padding: 0 .75rem;
+}
+
+#representation-sequence:checked ~ .representation-choices label[for$="sequence"],
+#representation-grouped:checked ~ .representation-choices label[for$="grouped"],
+#representation-matrix:checked ~ .representation-choices label[for$="matrix"] {
+  background: #202020;
+  border-color: #aaa;
+}
+
+#representation-sequence:focus-visible ~ .representation-choices label[for$="sequence"],
+#representation-grouped:focus-visible ~ .representation-choices label[for$="grouped"],
+#representation-matrix:focus-visible ~ .representation-choices label[for$="matrix"] {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.representation-view {
+  display: none;
+  margin-top: .75rem;
+}
+
+#representation-sequence:checked ~ .representation-sequence,
+#representation-grouped:checked ~ .representation-grouped,
+#representation-matrix:checked ~ .representation-matrix {
+  display: block;
+}
+
+.representation-objects {
+  display: grid;
+  min-height: 16.5rem;
+  align-content: center;
+  align-items: center;
+  justify-items: center;
+}
+
+.representation-sequence .representation-objects {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem .125rem;
+}
+
+.representation-grouped .representation-objects,
+.representation-matrix .representation-objects {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.representation-column {
+  align-items: center;
+  display: grid;
+  font-size: .9rem;
+  grid-template-rows: repeat(3, 4rem);
+  justify-items: center;
+  padding: .25rem 0;
+  width: 100%;
+}
+
+.representation-grouped .representation-column {
+  background: #363636;
+  border: 1px solid var(--shape-color);
+  border-radius: .65rem;
+}
+
+.representation-matrix .representation-column {
+  grid-template-rows: 1.5rem repeat(3, 4rem);
+}
+
+.representation-matrix .representation-cell {
+  border-bottom: 1px solid #646464;
+  display: grid;
+  height: 100%;
+  place-items: center;
+  width: 100%;
+}
+
+.representation-shape {
+  align-items: center;
+  aspect-ratio: 1;
+  background: var(--shape-color);
+  color: #14232d;
+  display: flex;
+  font-weight: 700;
+  justify-content: center;
+  width: clamp(2rem, 8vw, 3rem);
+}
+
+.representation-blue { --shape-color: #7398be; }
+.representation-amber { --shape-color: #d1a055; }
+.representation-green { --shape-color: #7daa97; }
+.representation-circle { border-radius: 50%; }
+.representation-square { border-radius: .2rem; }
+.representation-triangle {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  padding-top: .45rem;
+  box-sizing: border-box;
+}
+
+.representation-demo .representation-count,
+.representation-demo .representation-note {
+  font-size: .9rem;
+  margin: .75rem 0 0;
+}
+
+.representation-demo .representation-count { color: #d0d0d0; }
+.representation-demo .representation-note {
+  padding-top: .75rem;
+  border-top: 1px solid #646464;
+}
