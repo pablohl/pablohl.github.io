@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<title>Smaller changes. What must stay?</title><rect width="1200" height="630" fill="#f6f2ea"/>
+<g font-family="Georgia,serif" fill="#292b28" font-size="62"><text x="64" y="104">Smaller changes.</text><text x="64" y="177">What must stay?</text></g>
+<rect x="64" y="231" width="468" height="285" rx="20" fill="#fffcf7" stroke="#858a7d" stroke-width="3"/>
+<g stroke="#49634e" stroke-width="16" stroke-linecap="round"><path d="M105 294h231M105 340h300M105 386h177"/></g>
+<g stroke="#c1b7aa" stroke-width="10" stroke-linecap="round"><path d="M105 441h233M105 478h158"/></g>
+<rect x="654" y="231" width="482" height="285" rx="20" fill="#e5ebdf" stroke="#49634e" stroke-width="3"/>
+<g fill="none" stroke="#355844" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="m692 293 12 12 26-31m-38 96 12 12 26-31m-38 96 12 12 26-31"/></g>
+<g font-family="Arial,sans-serif" font-size="33" fill="#292b28"><text x="760" y="305">Correctness</text><text x="760" y="382">Validation</text><text x="760" y="459">Security</text></g>
+<text x="64" y="579" font-family="Arial,sans-serif" font-size="25" fill="#49634e">Research in Practice · Pablo Hernandez Leal</text>
+</svg>

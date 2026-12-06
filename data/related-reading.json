@@ -1,12 +1,32 @@
 {
+  "what-happens-when-you-tell-a-coding-agent-to-do-less": [
+    {
+      "post": "when-should-you-trust-a-coding-agents-work-report",
+      "reason": "Why a completion claim needs evidence beyond a real edit and a passing build."
+    },
+    {
+      "post": "when-does-adding-agents-help",
+      "reason": "Another case where improving one part of an agent workflow can introduce other costs."
+    }
+  ],
+  "the-work-between-knowing-and-understanding": [
+    {
+      "post": "the-executive-summary-is-not-a-summary",
+      "reason": "How interpretation changes what a reader understands beyond the reported facts."
+    },
+    {
+      "post": "this-feels-wrong",
+      "reason": "Turning an intuition into reasoning other people can examine."
+    }
+  ],
   "when-should-you-trust-a-coding-agents-work-report": [
     {
       "post": "when-does-adding-agents-help",
       "reason": "When another agent improves the work enough to justify the extra checking and coordination."
     },
     {
-      "post": "the-friction-ai-removes",
-      "reason": "Why a complete-looking account can leave important questions unresolved."
+      "post": "what-happens-when-you-tell-a-coding-agent-to-do-less",
+      "reason": "How an instruction to make smaller changes can conflict with other engineering goals."
     }
   ],
   "when-does-adding-agents-help": [

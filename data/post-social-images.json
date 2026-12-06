@@ -143,5 +143,10 @@
     "source": "img/posts/which-game-are-we-playing.webp",
     "layout": "artwork",
     "alt": "Overhead view of a circular beach with two lemonade stands set up close together while a third vendor holds a cart across the open sand."
+  },
+  "what-happens-when-you-tell-a-coding-agent-to-do-less": {
+    "source": "img/posts/what-happens-when-you-tell-a-coding-agent-to-do-less.png",
+    "layout": "artwork",
+    "alt": "A compact code patch beside a green checklist, under the question “Smaller changes. What must stay?”"
   }
 }
