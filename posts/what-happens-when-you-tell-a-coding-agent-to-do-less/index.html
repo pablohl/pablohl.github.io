@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when you tell a coding agent to do less?</title>
+<meta name="description" content="Smaller patches can be a sensible goal. The question is what an instruction allows the agent to sacrifice to get there.">
+<link rel="icon" href="/favicon-32x32.png">
+<link rel="stylesheet" href="/css/style.min.037b6ee8f8c1baab6a3d0a9da11c3ff18a7552471f16c59fd98538d5ce99208b.css">
+<link rel="stylesheet" href="/css/editorial.css?v=20261111dotnudge">
+<link rel="stylesheet" href="/posts/when-does-adding-agents-help/style.css?v=20261107decision">
+<link rel="stylesheet" href="style.css?v=20261205publication">
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/editorial-nav.js?v=20261104playground" defer></script>
+<link rel="canonical" href="https://pablohl.github.io/posts/what-happens-when-you-tell-a-coding-agent-to-do-less/">
+<meta itemprop="datePublished" content="2026-12-05T00:00:00-05:00"><meta itemprop="dateModified" content="2026-12-05T00:00:00-05:00">
+<meta property="og:title" content="What happens when you tell a coding agent to do less?"><meta property="og:description" content="Asking for smaller changes can also remove work we value. A research-led look at tradeoffs and priorities in coding-agent instructions."><meta property="og:type" content="article"><meta property="og:url" content="https://pablohl.github.io/posts/what-happens-when-you-tell-a-coding-agent-to-do-less/">
+<meta property="article:published_time" content="2026-12-05T00:00:00-05:00"><meta name="twitter:title" content="What happens when you tell a coding agent to do less?"><meta name="twitter:description" content="Asking for smaller changes can also remove work we value. A research-led look at tradeoffs and priorities in coding-agent instructions.">
+<script src="/js/post-actions.js" defer></script>
+<!-- social-preview:start -->
+<meta property="og:image" content="https://pablohl.github.io/img/posts/social/what-happens-when-you-tell-a-coding-agent-to-do-less.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A compact code patch beside a green checklist, under the question “Smaller changes. What must stay?”">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pablohl.github.io/img/posts/social/what-happens-when-you-tell-a-coding-agent-to-do-less.jpg">
+<meta name="twitter:image:alt" content="A compact code patch beside a green checklist, under the question “Smaller changes. What must stay?”">
+<!-- social-preview:end -->
+</head><body id="page"><header class="editorial-header">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="editorial-header__inner section-inner">
+    <a class="editorial-header__brand" href="/">Pablo Hernandez Leal</a>
+    <button class="editorial-header__menu" type="button" aria-controls="editorial-navigation" aria-expanded="false">Menu</button>
+    <nav class="editorial-header__nav" id="editorial-navigation" aria-label="Primary navigation">
+      <a href="/about/"><span class="nav-label">About</span></a>
+      <a href="/posts/"><span class="nav-label">Writing</span></a>
+      <a href="/experiments/"><span class="nav-label">Experiments</span></a>
+      <a href="/about/#research"><span class="nav-label">Research</span></a>
+      <a href="/toolbox/"><span class="nav-label">Toolbox</span></a>
+      <a href="/playground/"><span class="nav-label">Playground</span></a>
+    </nav>
+  </div>
+</header>
+<main class="site-main section-inner" id="main-content" tabindex="-1"><article class="research-essay minimality">
+<header class="post-header"><p class="eyebrow"><time datetime="2026-12-05">December 5, 2026</time> · Research in Practice</p>
+<h1>What happens when you tell a coding agent to do less?</h1>
+<p class="post-subtitle">Smaller patches can be a sensible goal. The question is what we are willing to sacrifice to get them.</p>
+<p class="paper-reference">A reading of Desai, Wu, and Sengamedu, <a href="https://arxiv.org/abs/2612.04613">Don’t Over-Engineer It</a> (2026 preprint).</p></header>
+<aside class="executive-summary"><p class="small-label">My view</p><p>A coding agent can follow an instruction to make smaller changes without improving the overall result. I see two reasonable choices: accept that tradeoff for the task at hand, or make clear which requirements take priority over patch size. The paper shows why that choice matters; the priority-based instruction below is a proposal.</p></aside>
+<nav class="contents" aria-label="Essay sections"><div><a href="#experiment">The experiment</a><a href="#tradeoff">The tradeoff</a><a href="#choice">The practical choice</a></div></nav>
+<section class="section" id="experiment"><div class="reading"><p class="eyebrow">01 / The experiment</p><h2>They asked for smaller changes</h2>
+<p>When a coding agent adds tests, documentation, or a new abstraction to a small fix, it also adds work to review and maintain. Telling it to do less seems like a straightforward response. But “less” can include work we would have wanted it to keep.</p>
+<p>The researchers compared 14 models on 500 SWE-bench Verified bug-fix tasks, with and without an added instruction discouraging unrequested additions. Their Over-Engineering Score compares changed lines with the human reference patch. That reference is one accepted fix, not the only good solution. <a href="https://arxiv.org/html/2612.04613v1#S3.SS2">[1]</a></p>
+<div class="finding"><strong>40% lower</strong><span>Average reduction in each model’s mean score</span><p>The reduction was 14% when test-file edits were excluded. These are different versions of the metric, not a breakdown of the 40%. <a href="https://arxiv.org/html/2612.04613v1#S5.SS2">[2]</a></p></div>
+</div></section>
+<section class="section" id="tradeoff"><div class="reading"><p class="eyebrow">02 / The tradeoff</p><h2>What disappeared with the extra code?</h2>
+<p>Much of the reduction came from test code. Overall task success did not change significantly, but some models solved more tasks and others solved fewer. <a href="https://arxiv.org/html/2612.04613v1#S5.SS1">[3]</a></p>
+<p>The main agents could write tests but had no shell to run them; separate held-out tests judged the patches. The result therefore concerns test code in the submitted patch, not a measured reduction in testing performed by the agent. <a href="https://arxiv.org/html/2612.04613v1#S4">[4]</a></p>
+<p>Nor does this prove that every omitted test was needed, or that omitting tests caused the correctness regressions.</p>
+<p>For me, that makes the headline more interesting. A smaller patch may be exactly what we want, but patch size alone cannot tell us whether the result is better. We need to know what was removed and whether we value it for this task.</p>
+</div></section>
+<section class="section author-view" id="choice"><div class="reading"><p class="eyebrow">03 / My interpretation</p><h2>Two ways to give the instruction</h2>
+<h3>Accept the tradeoff</h3>
+<p>For an exploratory prototype, a disposable implementation, or a change already covered by sufficient tests, I might prefer the smallest possible patch. Additional tests or documentation may add little value at that stage.</p>
+<p>That is a choice about the task, not a rule that less code is always better. If I discourage additions, I should be clear about what I am choosing to leave out.</p>
+<h3>Say what must survive</h3>
+<p>When correctness and verification matter more than patch size, I would express that priority directly. Compare these two ways of formulating the request:</p>
+</div>
+<figure class="prompt-comparison" aria-labelledby="prompt-title"><p class="small-label" id="prompt-title">Illustrative instructions · not the paper’s exact prompt</p>
+<div class="prompt-pair"><div class="prompt-card"><h4>Emphasize minimal changes</h4><blockquote>Make the smallest possible change. Avoid adding tests, documentation, error handling, or refactoring unless explicitly requested.</blockquote><p>Discourages additions unless I name them.</p></div>
+<div class="prompt-card priority"><h4>Express priorities</h4><blockquote>Make the smallest change that fully resolves the issue. Preserve necessary tests, validation, and security checks. Avoid unrelated refactoring or additional abstractions.</blockquote><p>Makes clear what reducing the patch must not remove.</p></div></div>
+<figcaption>This comparison expresses a preference. It does not demonstrate that the second instruction produces better patches.</figcaption></figure>
+<div class="reading"><p>The paper’s instruction also asked for a correct fix. The difference I would try is making the priority explicit when minimality conflicts with verification. <a href="https://arxiv.org/html/2612.04613v1#A1">[5]</a></p>
+<p>Correctness and necessary verification would be requirements; patch size would be something to minimize while meeting them. “Necessary” still depends on the issue, the existing tests, and the consequences of getting it wrong.</p>
+<p>The paper did not test whether this wording preserves useful tests while reducing unnecessary code. It is a practical hypothesis I would take from the results, not a validated replacement prompt.</p>
+<p>Following an instruction successfully is not necessarily the same as improving the overall result. The agent may be responding to what we emphasized while giving up something we left implicit.</p>
+<p class="closing-question">When we tell an agent to optimize something, have we also told it what it must not sacrifice?</p>
+</div></section>
+			<!-- related-reading:start -->
+<section class="editorial-related-reading" aria-labelledby="related-reading-title">
+  <h2 id="related-reading-title">Related reading</h2>
+  <ul>
+    <li><a href="/posts/when-should-you-trust-a-coding-agents-work-report/"><strong>When should you trust a coding agent’s work report?</strong><span>Why a completion claim needs evidence beyond a real edit and a passing build.</span></a></li>
+    <li><a href="/posts/when-does-adding-agents-help/"><strong>When does adding agents help?</strong><span>Another case where improving one part of an agent workflow can introduce other costs.</span></a></li>
+  </ul>
+</section>
+<!-- related-reading:end -->
+			<hr class="post-end">
+
+<!-- post-conversation:start -->
+<aside class="post-conversation" aria-label="Respond and share"><p>Have a different take? <a href="mailto:hleal.pablo@gmail.com?subject=Re%3A%20What%20happens%20when%20you%20tell%20a%20coding%20agent%20to%20do%20less%3F&amp;body=Post%3A%20https%3A//pablohl.github.io/posts/what-happens-when-you-tell-a-coding-agent-to-do-less/">Reply by email</a>.</p><div class="post-share-actions" hidden><button type="button" data-copy-link>Copy link</button><button type="button" data-share-link hidden>Share</button><span class="post-share-status" role="status" aria-live="polite"></span></div></aside>
+<!-- post-conversation:end -->
+<footer class="post-info"><p>Pablo</p><p>December 5, 2026</p></footer></article><nav class="post-nav thin" aria-label="Post navigation"><a href="/posts/">Return to Writing</a><a href="#main-content">Back to beginning ↑</a><a href="/posts/the-work-between-knowing-and-understanding/">Older: The Work Between Knowing and Understanding</a></nav></main>
+<footer id="site-footer" class="section-inner thin"><p>&copy; 2026 <a href="/about/">Pablo Hernandez Leal</a> &#183; <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></p></footer></body></html>
