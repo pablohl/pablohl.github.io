@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="/css/style.min.037b6ee8f8c1baab6a3d0a9da11c3ff18a7552471f16c59fd98538d5ce99208b.css">
 <link rel="stylesheet" href="/css/editorial.css?v=20261111dotnudge">
 <link rel="stylesheet" href="/posts/when-does-adding-agents-help/style.css?v=20261107decision">
-<link rel="stylesheet" href="style.css?v=20261205publication">
+<link rel="stylesheet" href="style.css?v=20261206paths">
 <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/editorial-nav.js?v=20261104playground" defer></script>
@@ -43,36 +43,40 @@
 <main class="site-main section-inner" id="main-content" tabindex="-1"><article class="research-essay minimality">
 <header class="post-header"><p class="eyebrow"><time datetime="2026-12-05">December 5, 2026</time> · Research in Practice</p>
 <h1>What happens when you tell a coding agent to do less?</h1>
-<p class="post-subtitle">Smaller patches can be a sensible goal. The question is what we are willing to sacrifice to get them.</p>
+<p class="post-subtitle">Asking for “small changes” is a sensible goal. The question is what we are willing to sacrifice to get them.</p>
 <p class="paper-reference">A reading of Desai, Wu, and Sengamedu, <a href="https://arxiv.org/abs/2612.04613">Don’t Over-Engineer It</a> (2026 preprint).</p></header>
-<aside class="executive-summary"><p class="small-label">My view</p><p>A coding agent can follow an instruction to make smaller changes without improving the overall result. I see two reasonable choices: accept that tradeoff for the task at hand, or make clear which requirements take priority over patch size. The paper shows why that choice matters; the priority-based instruction below is a proposal.</p></aside>
+<aside class="executive-summary"><p class="small-label">My view</p><p>Asking an agent to do less can also mean getting fewer tests. Sometimes that is a tradeoff I would accept. When it is not, I would tell the agent what to keep, as well as what to avoid.</p></aside>
 <nav class="contents" aria-label="Essay sections"><div><a href="#experiment">The experiment</a><a href="#tradeoff">The tradeoff</a><a href="#choice">The practical choice</a></div></nav>
 <section class="section" id="experiment"><div class="reading"><p class="eyebrow">01 / The experiment</p><h2>They asked for smaller changes</h2>
 <p>When a coding agent adds tests, documentation, or a new abstraction to a small fix, it also adds work to review and maintain. Telling it to do less seems like a straightforward response. But “less” can include work we would have wanted it to keep.</p>
-<p>The researchers compared 14 models on 500 SWE-bench Verified bug-fix tasks, with and without an added instruction discouraging unrequested additions. Their Over-Engineering Score compares changed lines with the human reference patch. That reference is one accepted fix, not the only good solution. <a href="https://arxiv.org/html/2612.04613v1#S3.SS2">[1]</a></p>
-<div class="finding"><strong>40% lower</strong><span>Average reduction in each model’s mean score</span><p>The reduction was 14% when test-file edits were excluded. These are different versions of the metric, not a breakdown of the 40%. <a href="https://arxiv.org/html/2612.04613v1#S5.SS2">[2]</a></p></div>
+<p>To see whether agents would make smaller changes, the researchers ran 14 models on the same 500 bug-fix tasks from SWE-bench Verified, then repeated the tasks with an instruction discouraging unrequested additions. They measured the difference using an Over-Engineering Score: the number of lines changed by the agent divided by the number changed in the accepted human fix. This gives them a reference for patch size, though other good fixes may differ from it. <a href="https://arxiv.org/html/2612.04613v1#S3.SS2">[1]</a></p>
+<div class="finding"><strong>40% lower</strong><span>Average reduction in the Over-Engineering Score across models</span><p>The researchers calculated each model’s percentage reduction in its mean score, then averaged those reductions. Excluding test-file edits from the score reduced that average to 14%. <a href="https://arxiv.org/html/2612.04613v1#S5.SS2">[2]</a></p></div>
 </div></section>
 <section class="section" id="tradeoff"><div class="reading"><p class="eyebrow">02 / The tradeoff</p><h2>What disappeared with the extra code?</h2>
-<p>Much of the reduction came from test code. Overall task success did not change significantly, but some models solved more tasks and others solved fewer. <a href="https://arxiv.org/html/2612.04613v1#S5.SS1">[3]</a></p>
-<p>The main agents could write tests but had no shell to run them; separate held-out tests judged the patches. The result therefore concerns test code in the submitted patch, not a measured reduction in testing performed by the agent. <a href="https://arxiv.org/html/2612.04613v1#S4">[4]</a></p>
-<p>Nor does this prove that every omitted test was needed, or that omitting tests caused the correctness regressions.</p>
-<p>For me, that makes the headline more interesting. A smaller patch may be exactly what we want, but patch size alone cannot tell us whether the result is better. We need to know what was removed and whether we value it for this task.</p>
+<p><strong>Much of the reduction came from test code.</strong> Overall task success did not change significantly, but some models solved more tasks and others solved fewer. <a href="https://arxiv.org/html/2612.04613v1#S5.SS1">[3]</a></p>
+<p>In this experiment, the agents could edit files and write tests, but their tools did not let them run any tests. After each agent submitted its changes, the benchmark ran its own tests to check whether the bug was fixed. So the instruction reduced the test code agents submitted; it did not make them run fewer checks. <a href="https://arxiv.org/html/2612.04613v1#S4">[4]</a></p>
+<p>The study does not tell us which omitted tests would have been useful, or whether losing them explains why some models solved fewer tasks.</p>
+<p>For me, the useful question is what made the patch smaller. Removing an unrelated refactor and leaving out a useful test both reduce its size, but they have different consequences.</p>
 </div></section>
 <section class="section author-view" id="choice"><div class="reading"><p class="eyebrow">03 / My interpretation</p><h2>Two ways to give the instruction</h2>
-<h3>Accept the tradeoff</h3>
-<p>For an exploratory prototype, a disposable implementation, or a change already covered by sufficient tests, I might prefer the smallest possible patch. Additional tests or documentation may add little value at that stage.</p>
-<p>That is a choice about the task, not a rule that less code is always better. If I discourage additions, I should be clear about what I am choosing to leave out.</p>
-<h3>Say what must survive</h3>
-<p>When correctness and verification matter more than patch size, I would express that priority directly. Compare these two ways of formulating the request:</p>
+<p>I would choose between two approaches, depending on what the task needs.</p>
 </div>
-<figure class="prompt-comparison" aria-labelledby="prompt-title"><p class="small-label" id="prompt-title">Illustrative instructions · not the paper’s exact prompt</p>
-<div class="prompt-pair"><div class="prompt-card"><h4>Emphasize minimal changes</h4><blockquote>Make the smallest possible change. Avoid adding tests, documentation, error handling, or refactoring unless explicitly requested.</blockquote><p>Discourages additions unless I name them.</p></div>
-<div class="prompt-card priority"><h4>Express priorities</h4><blockquote>Make the smallest change that fully resolves the issue. Preserve necessary tests, validation, and security checks. Avoid unrelated refactoring or additional abstractions.</blockquote><p>Makes clear what reducing the patch must not remove.</p></div></div>
-<figcaption>This comparison expresses a preference. It does not demonstrate that the second instruction produces better patches.</figcaption></figure>
-<div class="reading"><p>The paper’s instruction also asked for a correct fix. The difference I would try is making the priority explicit when minimality conflicts with verification. <a href="https://arxiv.org/html/2612.04613v1#A1">[5]</a></p>
-<p>Correctness and necessary verification would be requirements; patch size would be something to minimize while meeting them. “Necessary” still depends on the issue, the existing tests, and the consequences of getting it wrong.</p>
-<p>The paper did not test whether this wording preserves useful tests while reducing unnecessary code. It is a practical hypothesis I would take from the results, not a validated replacement prompt.</p>
-<p>Following an instruction successfully is not necessarily the same as improving the overall result. The agent may be responding to what we emphasized while giving up something we left implicit.</p>
+<div class="instruction-paths" aria-label="Two approaches to smaller changes">
+<section class="instruction-path" aria-labelledby="accept-title"><p class="small-label">Option 1</p><h3 id="accept-title">Accept the tradeoff</h3>
+<p>For an exploratory prototype, a disposable implementation, or a change already covered by sufficient tests, I might prefer the smallest possible patch. Additional tests or documentation may add little value at that stage.</p>
+<p>If I discourage additions, I should be clear about what I am choosing to leave out.</p>
+<div class="path-instruction"><p class="small-label">Illustrative instruction</p><blockquote>Make the smallest possible change. Avoid adding tests, documentation, error handling, or refactoring unless explicitly requested.</blockquote></div>
+</section>
+<section class="instruction-path" aria-labelledby="preserve-title"><p class="small-label">Option 2</p><h3 id="preserve-title">Say what must survive</h3>
+<p>When correctness and verification matter more than patch size, I would say which requirements the agent must preserve while keeping the change small.</p>
+<div class="path-instruction"><p class="small-label">Illustrative instruction</p><blockquote>Make the smallest change that fully resolves the issue. Preserve necessary tests, validation, and security checks. Avoid unrelated refactoring or additional abstractions.</blockquote></div>
+</section>
+</div>
+<p class="path-caption">These are illustrative instructions, not the paper’s exact prompt. The comparison does not demonstrate that the second instruction produces better patches.</p>
+<div class="reading"><p>The paper’s instruction already asked for a correct fix. I would go a step further and say which requirements take priority when making the patch smaller would mean giving something up. <a href="https://arxiv.org/html/2612.04613v1#A1">[5]</a></p>
+<p>That means asking for the smallest change that fixes the issue and includes the checks it needs. Which checks matter depends on the issue, the existing tests, and the consequences of getting it wrong.</p>
+<p>I would try this wording, but the paper did not test whether it keeps useful tests while reducing unnecessary code.</p>
+<p>What the results do show is that agents can respond to a request for less code without consistently producing better fixes. If our instructions emphasize patch size, we should also say which work still needs to be done.</p>
 <p class="closing-question">When we tell an agent to optimize something, have we also told it what it must not sacrifice?</p>
 </div></section>
 			<!-- related-reading:start -->
