@@ -32,6 +32,36 @@ Consider a software system composed of several independently tested components. 
 
 Some of the complexity we remove from our analysis of individual components reappears in the relationships between them.
 
+<style>
+.complexity-figure{margin:2.5rem 0;padding:1.5rem;border:1px solid #d6d8ce;border-radius:12px;background:#eeeee5;color:#293e36;font-family:'DM Sans',sans-serif}.complexity-figure *{box-sizing:border-box}.complexity-figure .cf-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#52665b;margin:0 0 .5rem}.complexity-figure h3{font-family:'Source Serif 4',serif;font-size:1.55rem;line-height:1.2;margin:0 0 1.2rem}.cf-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#52665b;margin-bottom:.7rem}.cf-isolated{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.cf-node{background:#faf9f3;border:1px solid #b7c8b8;border-radius:7px;padding:.8rem;text-align:center;font-size:.82rem;line-height:1.4}.cf-node strong{display:block;font-size:.9rem;margin-bottom:.3rem}.cf-node span{color:#52665b;font-size:.76rem}.cf-rule{font-size:.8rem;color:#52665b;line-height:1.5;margin:.8rem 0 1.3rem}.cf-system{padding:1rem;background:#faf9f3;border:1px solid #cdd6c8;border-radius:8px}.cf-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.4rem}.cf-flow .cf-node{background:#e7eee4;padding:.75rem .3rem}.cf-arrow{font-size:1.25rem;color:#64836d}.cf-feedback{margin:.6rem 1rem 0;padding:.6rem .5rem;border:1px solid #b19766;border-top:0;border-radius:0 0 8px 8px;text-align:center;color:#77613a;font-size:.78rem;line-height:1.4}.cf-notes{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}.cf-note{border-top:2px solid #b19766;padding-top:.6rem;font-size:.8rem;line-height:1.5}.cf-note strong{display:block;font-size:.85rem;margin-bottom:.2rem}.cf-result{margin-top:1rem;padding:.8rem;background:#eee7d7;border-radius:6px;font-size:.85rem;line-height:1.5}.complexity-figure figcaption{font-size:.82rem;line-height:1.5;color:#526357;margin-top:1rem;text-align:left}.complexity-figure figcaption strong{color:#354d40}@media(max-width:560px){.complexity-figure{padding:1rem}.cf-isolated{gap:.35rem}.cf-node{padding:.6rem .3rem}.cf-node strong{font-size:.8rem}.cf-flow{gap:.2rem}.cf-system{padding:.75rem}.cf-notes{grid-template-columns:1fr}}
+</style>
+<figure class="complexity-figure" id="complexity-figure" aria-labelledby="complexity-title">
+<p class="cf-kicker">The necessity of boundaries</p>
+<h3 id="complexity-title">Simple parts. Consequential connections.</h3>
+<div class="cf-label">Viewed separately</div>
+<div class="cf-isolated">
+<div class="cf-node"><strong>Sender</strong><span>Sends a request.<br>Retries if it times out.</span></div>
+<div class="cf-node"><strong>Processor</strong><span>Handles requests.<br>Returns a result.</span></div>
+<div class="cf-node"><strong>Recorder</strong><span>Saves each result.<br>Confirms the write.</span></div>
+</div>
+<p class="cf-rule">Each component can pass its own tests and behave as specified.</p>
+<div class="cf-system">
+<div class="cf-label">Working together</div>
+<div class="cf-flow" aria-label="Requests flow from Sender to Processor to Recorder">
+<div class="cf-node"><strong>Sender</strong></div><span class="cf-arrow" aria-hidden="true">→</span>
+<div class="cf-node"><strong>Processor</strong></div><span class="cf-arrow" aria-hidden="true">→</span>
+<div class="cf-node"><strong>Recorder</strong></div>
+</div>
+<div class="cf-feedback">← Completion must return before the sender’s timeout</div>
+<div class="cf-notes">
+<div class="cf-note"><strong>A timing dependency</strong>A slow write can delay completion beyond the sender’s timeout—even while the request is still being processed.</div>
+<div class="cf-note"><strong>A feedback loop</strong>The sender retries. More requests add load, which can create further delays and more retries.</div>
+</div>
+<div class="cf-result"><strong>Possible system behaviour:</strong> growing queues and repeated work, despite each component following its local rules.</div>
+</div>
+<figcaption><strong>Figure 1.</strong> An illustrative software system without coordinated retry handling. The behaviour depends on timing and feedback across component boundaries; inspecting the components separately does not establish how their combination behaves.</figcaption>
+</figure>
+
 The same mechanism that enables understanding can therefore limit it.
 
 This does not make boundaries undesirable. They are indispensable instruments of reasoning. The question is whether the boundaries we introduce are appropriate for the questions we want to answer.
@@ -53,6 +83,37 @@ Perhaps delays in transferring information prevent patients from being discharge
 Alternatively, patients might be waiting primarily for physicians to authorize discharge. Faster information processing would then have little influence on bed availability.
 
 The technical performance of the solution is identical in both situations. Its contribution to the desired outcome is not.
+
+<style>
+.hospital-figure{margin:2.5rem 0;padding:1.5rem;border:1px solid #d6d8ce;border-radius:12px;background:#eeeee5;color:#293e36;font-family:'DM Sans',sans-serif}
+.hospital-figure *{box-sizing:border-box}.hospital-figure .hf-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#52665b;margin:0 0 .5rem}.hospital-figure h3{font-family:'Source Serif 4',serif;font-size:1.55rem;line-height:1.2;margin:0 0 1rem}.hf-intervention{padding:1rem;background:#dae6dc;border-radius:8px;font-size:.95rem;line-height:1.5;margin-bottom:1.2rem}.hf-intervention strong{display:block;color:#24563f;font-size:1.1rem}.hf-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.hf-case{background:#faf9f3;border:1px solid #d9dcd2;border-radius:8px;padding:1rem}.hf-case h4{font-size:1rem;line-height:1.4;margin:0 0 1rem;font-family:'DM Sans',sans-serif}.hf-case .hf-label{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:#697468;margin-bottom:.35rem}.hf-step{border:1px solid #d5d9d0;padding:.8rem;border-radius:6px;font-size:.9rem;line-height:1.4;background:#fffef9}.hf-step strong{display:block;margin-bottom:.25rem}.hf-step small{font-size:.8rem;display:block;color:#55685d}.hf-step.hf-faster{border-color:#91b19a;background:#edf4ec}.hf-step.hf-wait{border-color:#c5ad7d;background:#f4ecda}.hf-arrow{text-align:center;color:#6c7c70;font-size:1.25rem;line-height:1.5}.hf-outcome{border-top:2px solid #668d73;margin-top:1rem;padding-top:.8rem;font-size:.9rem;line-height:1.5}.hf-outcome strong{display:block}.hf-case:last-child .hf-outcome{border-color:#b19766}.hospital-figure figcaption{font-size:.82rem;line-height:1.5;color:#526357;margin-top:1rem;text-align:left}.hospital-figure figcaption strong{color:#354d40}@media(max-width:560px){.hf-grid{grid-template-columns:1fr}.hospital-figure{padding:1rem}}
+</style>
+<figure class="hospital-figure" id="hospital-figure" aria-labelledby="hospital-figure-title">
+<p class="hf-kicker">From performance to value</p>
+<h3 id="hospital-figure-title">The same time saving. Different consequences.</h3>
+<div class="hf-intervention"><strong>80% less time to transfer patient information</strong>The technical improvement is identical in both situations.</div>
+<div class="hf-grid">
+<section class="hf-case" aria-label="Information transfer is the bottleneck">
+<h4><span class="hf-label">Situation A</span>Information is holding up discharge</h4>
+<div class="hf-step">Physician authorization<br><small>Already available</small></div>
+<div class="hf-arrow" aria-hidden="true">↓</div>
+<div class="hf-step hf-faster"><strong>Information transfer</strong><small>Discharge-blocking delay reduced</small></div>
+<div class="hf-arrow" aria-hidden="true">↓</div>
+<div class="hf-step"><strong>Patient can leave sooner</strong><small>Once the remaining discharge steps are complete</small></div>
+<div class="hf-outcome"><strong>Bed may become available sooner</strong>The improvement can contribute to hospital capacity.</div>
+</section>
+<section class="hf-case" aria-label="Physician authorization is the bottleneck">
+<h4><span class="hf-label">Situation B</span>Authorization is holding up discharge</h4>
+<div class="hf-step hf-faster"><strong>Information transfer</strong><small>Completed sooner</small></div>
+<div class="hf-arrow" aria-hidden="true">↓</div>
+<div class="hf-step hf-wait"><strong>Waiting for physician authorization</strong><small>The main delay remains</small></div>
+<div class="hf-arrow" aria-hidden="true">↓</div>
+<div class="hf-step"><strong>Discharge still waits</strong><small>Faster information does not resolve this dependency</small></div>
+<div class="hf-outcome"><strong>Little change in bed availability</strong>The task improves, but the limiting delay persists.</div>
+</section>
+</div>
+<figcaption><strong>Figure 2.</strong> A task-level gain contributes to a wider outcome when it reduces a delay that matters to that outcome. These simplified dependency paths illustrate the two situations; they do not prescribe a fixed clinical sequence or quantify a capacity gain.</figcaption>
+</figure>
 
 The narrower boundary is perfectly appropriate for evaluating the performance of the software. It is insufficient for evaluating its contribution to hospital capacity.
 
@@ -95,6 +156,36 @@ It is useful to distinguish three boundaries:
 * The boundary of intervention: the parts of the system we actually intend to change.
 
 These boundaries need not coincide.
+
+<style>
+.boundaries-figure{margin:2.5rem 0;padding:1.5rem;border:1px solid #d6d8ce;border-radius:12px;background:#eeeee5;color:#293e36;font-family:'DM Sans',sans-serif}.boundaries-figure *{box-sizing:border-box}.boundaries-figure .bf-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#52665b;margin:0 0 .5rem}.boundaries-figure h3{font-family:'Source Serif 4',serif;font-size:1.55rem;line-height:1.2;margin:0 0 1.3rem}.bf-panel{background:#faf9f3;border:1px solid #ccd6cb;border-left:4px solid #658673;border-radius:7px;padding:1rem 1.1rem}.bf-panel h4{font-family:'DM Sans',sans-serif;font-size:1rem;margin:0 0 .3rem;line-height:1.4}.bf-question{font-size:.95rem;line-height:1.45;margin:0 0 .65rem!important}.bf-example{font-size:.82rem;line-height:1.5;color:#52665b;border-top:1px solid #dfe3d9;padding-top:.65rem}.bf-example span{font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;display:block;margin-bottom:.2rem}.bf-understanding{border-left-color:#8b9561}.bf-intervention{border-left-color:#b19766}.bf-connector{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:.6rem .4rem}.bf-direction{display:flex;align-items:center;gap:.6rem;font-size:.76rem;line-height:1.4;color:#4e6558}.bf-direction b{font-size:1.5rem;font-weight:400;color:#587963}.bf-direction:last-child{border-left:1px solid #cdd5c8;padding-left:1rem}.bf-return{display:flex;gap:.7rem;align-items:flex-start;margin-top:1rem;padding:.8rem 1rem;border:1px dashed #a3b39f;border-radius:7px;font-size:.82rem;line-height:1.5}.bf-return b{font-size:1.4rem;line-height:1.1;color:#587963}.boundaries-figure figcaption{font-size:.82rem;line-height:1.5;color:#526357;margin-top:1rem;text-align:left}.boundaries-figure figcaption strong{color:#354d40}@media(max-width:560px){.boundaries-figure{padding:1rem}.bf-connector{gap:.65rem}.bf-direction{font-size:.73rem;gap:.35rem}.bf-direction:last-child{padding-left:.65rem}}
+</style>
+<figure class="boundaries-figure" id="three-boundaries-figure" aria-labelledby="three-boundaries-title">
+<p class="bf-kicker">Understanding and intervention</p>
+<h3 id="three-boundaries-title">Three boundaries. Different questions.</h3>
+<section class="bf-panel" aria-label="Boundary of value">
+<h4>Value</h4><p class="bf-question">Which outcomes and whose interests matter?</p>
+<div class="bf-example"><span>In the hospital example</span>Bed availability and patients waiting for treatment.</div>
+</section>
+<div class="bf-connector">
+<div class="bf-direction"><b aria-hidden="true">↓</b><span>Value directs what we need to investigate.</span></div>
+<div class="bf-direction"><b aria-hidden="true">↑</b><span>Investigation can reveal overlooked interests or outcomes.</span></div>
+</div>
+<section class="bf-panel bf-understanding" aria-label="Boundary of understanding">
+<h4>Understanding</h4><p class="bf-question">Which relationships influence those outcomes?</p>
+<div class="bf-example"><span>In the hospital example</span>How information transfer, physician authorization, and other discharge steps affect bed availability.</div>
+</section>
+<div class="bf-connector">
+<div class="bf-direction"><b aria-hidden="true">↓</b><span>Understanding helps us choose where to act—or whether to act.</span></div>
+<div class="bf-direction"><b aria-hidden="true">↑</b><span>Assessing a proposed change can expose missing dependencies.</span></div>
+</div>
+<section class="bf-panel bf-intervention" aria-label="Boundary of intervention">
+<h4>Intervention</h4><p class="bf-question">What do we intend to change?</p>
+<div class="bf-example"><span>In the hospital example</span>Automate information transfer, if that change contributes to the outcome we value.</div>
+</section>
+<div class="bf-return"><b aria-hidden="true">↺</b><span><strong>Return to value:</strong> Does the proposed change improve the outcomes that matter? The answer may prompt us to revisit any of the three boundaries.</span></div>
+<figcaption><strong>Figure 3.</strong> The scope of understanding can extend beyond the scope of intervention. Arrows show how the questions inform and revise one another, rather than a fixed sequence or a requirement that the boundaries nest.</figcaption>
+</figure>
 
 Returning to the hospital, we might need to understand the entire discharge process to determine whether automating a particular administrative task is worthwhile. Yet that investigation might lead us to conclude that changing only one task is sufficient.
 
