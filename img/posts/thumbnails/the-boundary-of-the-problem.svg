@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-labelledby="attention-title attention-desc">
+<title id="attention-title">Whose time counts?</title><desc id="attention-desc">A small frame surrounds cars moving along a road. A broader frame also includes people waiting to cross. The scene stays the same; the frame changes whose experience is considered.</desc>
+<path d="M70 153 C220 149 460 154 610 151 L610 233 C460 229 220 234 70 230Z" fill="#dce1d6"/>
+<path d="M70 192 C240 189 450 195 610 192" stroke="#faf9f3" stroke-width="2" stroke-dasharray="13 13" fill="none"/>
+<g fill="#f8f6ee"><path d="M440 157l35 -1v7l-35 1Z"/><path d="M440 170l35 -1v7l-35 1Z"/><path d="M440 183l35 -1v7l-35 1Z"/><path d="M440 196l35 -1v7l-35 1Z"/><path d="M440 209l35 -1v7l-35 1Z"/><path d="M440 222l35 -1v7l-35 1Z"/></g>
+<g stroke="#42654e" stroke-width="2" fill="#a2b69a"><rect x="175" y="163" width="65" height="24" rx="8" transform="rotate(-2 207 175)"/><rect x="321" y="203" width="65" height="24" rx="8" transform="rotate(1 353 215)"/></g>
+<g fill="#edf1e6"><rect x="192" y="166" width="13" height="17" rx="3"/><rect x="359" y="206" width="13" height="17" rx="3"/></g>
+<path d="M247 174h27l-6-5m6 5-6 5 M314 215h-25l6-5m-6 5 6 5" stroke="#42654e" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g stroke="#927541" stroke-width="3" stroke-linecap="round" fill="none"><circle cx="449" cy="109" r="6" fill="#b29b66" stroke="none"/><path d="M449 120v13m-9-6 9-7 9 7m-9 6-7 12m7-12 7 12"/><circle cx="476" cy="109" r="6" fill="#b29b66" stroke="none"/><path d="M476 120v13m-9-6 9-7 9 7m-9 6-7 12m7-12 7 12"/></g>
+<path d="M152 147 Q268 141 406 148 L407 241 Q281 246 150 240 Z" fill="none" stroke="#547761" stroke-width="2.2"/>
+<path d="M113 69 Q327 61 526 71 L530 267 Q324 275 110 266 Z" fill="none" stroke="#a58b55" stroke-width="2.2" stroke-dasharray="8 6"/>
+<text x="155" y="136" fill="#42654e" font-size="16">Drivers’ time</text>
+<text x="325" y="51" fill="#826a3b" font-size="16">Drivers’ and pedestrians’ time</text>
+</svg>
