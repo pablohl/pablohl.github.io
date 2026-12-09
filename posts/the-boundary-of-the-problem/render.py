@@ -19,7 +19,7 @@ for part in parts:
         blocks.append('<blockquote>'+''.join('<p>'+inline(paragraph)+'</p>' for paragraph in quote.split('\n\n'))+'</blockquote>')
     elif part.startswith('[^boundaries]: '):
         blocks.append('<aside id="fn-boundaries" role="doc-footnote"><p><sup>1</sup> '+inline(part.removeprefix('[^boundaries]: '))+' <a href="#fnref-boundaries" aria-label="Return to footnote reference">↩</a></p></aside>')
-    elif part.startswith('## '): blocks.append('<h2>'+escape(part[3:])+'</h2>')
+    elif part.startswith('## '): blocks.append('<h2 id="'+re.sub(r'[^a-z0-9]+', '-', part[3:].lower()).strip('-')+'">'+escape(part[3:])+'</h2>')
     elif part.startswith('* '): blocks.append('<ul>'+''.join('<li>'+inline(line[2:])+'</li>' for line in part.splitlines())+'</ul>')
     else: blocks.append('<p>'+inline(part)+'</p>')
 
