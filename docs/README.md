@@ -10,7 +10,7 @@ Use this index to find the current guidance before proposing, reviewing, or impl
 | [Post social previews](post-social-previews.md) | Existing-artwork mapping, generated sharing images, and Open Graph / X image metadata |
 | [Homepage design](homepage-design.md) | Editorial hierarchy, featured exploration, reader paths, selected work, and supporting professional context |
 | [Full reader journey](reader-journey.md) | Expectations and transitions from preview and direct arrival through reading/action, consequence, recovery, and onward navigation |
-| [Reading comfort and shared navigation](reading-comfort-navigation.md) | Shared presentation defaults, responsive comparison behavior, global header, and keyboard navigation |
+| [Reading comfort and shared navigation](reading-comfort-navigation.md) | Shared presentation defaults, longer-essay layout and publication completeness, responsive comparisons, global header, and keyboard navigation |
 | [Toolbox navigation](toolbox-navigation.md) | Homepage destinations, collection roles, breadcrumbs, and collection return links |
 | [Decision Toolbox](decision-toolbox.md) | General-audience tool content, worked examples, completeness, and relationships |
 | [Engineering guides](engineering-toolbox.md) | Engineering collection design intention and repeatable design notes, content pattern, hiring-guide behavior, and links to other guide references |
