@@ -148,5 +148,10 @@
     "source": "img/posts/what-happens-when-you-tell-a-coding-agent-to-do-less.png",
     "layout": "artwork",
     "alt": "A compact code patch beside a green checklist, under the question “Smaller changes. What must stay?”"
+  },
+  "the-boundary-of-the-problem": {
+    "source": "img/pablo_photo.jpg",
+    "layout": "author",
+    "alt": "Pablo Hernandez Leal beside the title “The Boundary of the Problem”."
   }
 }
