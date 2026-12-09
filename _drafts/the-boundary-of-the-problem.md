@@ -6,9 +6,9 @@ draft: true
 
 # The Boundary of the Problem
 
-There are no separate systems. The world is a continuum. Where to draw a boundary around a system depends on the purpose of the discussion—the questions we want to ask.
-
-— Donella Meadows, Thinking in Systems
+> There are no separate systems. The world is a continuum. Where to draw a boundary around a system depends on the purpose of the discussion—the questions we want to ask.
+>
+> — Donella Meadows, Thinking in Systems
 
 When faced with a problem, we tend to direct our attention toward finding a solution. We gather information, identify constraints, compare alternatives, and attempt to determine which intervention would produce the best result.
 
@@ -33,7 +33,7 @@ Consider a software system composed of several independently tested components. 
 Some of the complexity we remove from our analysis of individual components reappears in the relationships between them.
 
 <style>
-.complexity-figure{margin:2.5rem 0;padding:1.5rem;border:1px solid #d6d8ce;border-radius:12px;background:#eeeee5;color:#293e36;font-family:'DM Sans',sans-serif}.complexity-figure *{box-sizing:border-box}.complexity-figure .cf-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#52665b;margin:0 0 .5rem}.complexity-figure h3{font-family:'Source Serif 4',serif;font-size:1.55rem;line-height:1.2;margin:0 0 1.2rem}.cf-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#52665b;margin-bottom:.7rem}.cf-isolated{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.cf-node{background:#faf9f3;border:1px solid #b7c8b8;border-radius:7px;padding:.8rem;text-align:center;font-size:.82rem;line-height:1.4}.cf-node strong{display:block;font-size:.9rem;margin-bottom:.3rem}.cf-node span{color:#52665b;font-size:.76rem}.cf-rule{font-size:.8rem;color:#52665b;line-height:1.5;margin:.8rem 0 1.3rem}.cf-system{padding:1rem;background:#faf9f3;border:1px solid #cdd6c8;border-radius:8px}.cf-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.4rem}.cf-flow .cf-node{background:#e7eee4;padding:.75rem .3rem}.cf-arrow{font-size:1.25rem;color:#64836d}.cf-feedback{margin:.6rem 1rem 0;padding:.6rem .5rem;border:1px solid #b19766;border-top:0;border-radius:0 0 8px 8px;text-align:center;color:#77613a;font-size:.78rem;line-height:1.4}.cf-notes{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}.cf-note{border-top:2px solid #b19766;padding-top:.6rem;font-size:.8rem;line-height:1.5}.cf-note strong{display:block;font-size:.85rem;margin-bottom:.2rem}.cf-result{margin-top:1rem;padding:.8rem;background:#eee7d7;border-radius:6px;font-size:.85rem;line-height:1.5}.complexity-figure figcaption{font-size:.82rem;line-height:1.5;color:#526357;margin-top:1rem;text-align:left}.complexity-figure figcaption strong{color:#354d40}@media(max-width:560px){.complexity-figure{padding:1rem}.cf-isolated{gap:.35rem}.cf-node{padding:.6rem .3rem}.cf-node strong{font-size:.8rem}.cf-flow{gap:.2rem}.cf-system{padding:.75rem}.cf-notes{grid-template-columns:1fr}}
+.complexity-figure{margin:2.5rem 0;padding:1.5rem;border:1px solid #d6d8ce;border-radius:12px;background:#eeeee5;color:#293e36;font-family:'DM Sans',sans-serif}.complexity-figure *{box-sizing:border-box}.complexity-figure .cf-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#52665b;margin:0 0 .5rem}.complexity-figure h3{font-family:'Source Serif 4',serif;font-size:1.55rem;line-height:1.2;margin:0 0 1.2rem}.cf-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#52665b;margin-bottom:.7rem}.cf-isolated{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.cf-node{background:#faf9f3;border:1px solid #b7c8b8;border-radius:7px;padding:.8rem;text-align:center;font-size:.82rem;line-height:1.4}.cf-node strong{display:block;font-size:.9rem;margin-bottom:.3rem}.cf-node span{color:#52665b;font-size:.76rem}.cf-rule{font-size:.8rem;color:#52665b;line-height:1.5;margin:.8rem 0 1.3rem}.cf-system{padding:1rem;background:#faf9f3;border:1px solid #cdd6c8;border-radius:8px}.cf-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.4rem}.cf-flow .cf-node{background:#e7eee4;padding:.75rem .3rem}.cf-arrow{font-size:1.25rem;color:#64836d}.cf-feedback{margin:.6rem 1rem 0;padding:.6rem .5rem;border:1px solid #b19766;border-top:0;border-radius:0 0 8px 8px;text-align:center;color:#77613a;font-size:.78rem;line-height:1.4}.cf-loop{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45rem;margin-top:1rem}.cf-loop span{padding:.4rem .55rem;border:1px solid #c5ad7d;background:#f4ecda;border-radius:5px;font-size:.8rem}.cf-loop b{font-weight:400;color:#77613a}.cf-loop-return{text-align:center;font-size:.78rem;line-height:1.5;color:#77613a;margin:.6rem 0}.cf-notes{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}.cf-note{border-top:2px solid #b19766;padding-top:.6rem;font-size:.8rem;line-height:1.5}.cf-note strong{display:block;font-size:.85rem;margin-bottom:.2rem}.cf-result{margin-top:1rem;padding:.8rem;background:#eee7d7;border-radius:6px;font-size:.85rem;line-height:1.5}.complexity-figure figcaption{font-size:.82rem;line-height:1.5;color:#526357;margin-top:1rem;text-align:left}.complexity-figure figcaption strong{color:#354d40}@media(max-width:560px){.complexity-figure{padding:1rem}.cf-isolated{gap:.35rem}.cf-node{padding:.6rem .3rem}.cf-node strong{font-size:.8rem}.cf-flow{gap:.2rem}.cf-system{padding:.75rem}.cf-notes{grid-template-columns:1fr}}
 </style>
 <figure class="complexity-figure" id="complexity-figure" aria-labelledby="complexity-title">
 <p class="cf-kicker">The necessity of boundaries</p>
@@ -52,11 +52,11 @@ Some of the complexity we remove from our analysis of individual components reap
 <div class="cf-node"><strong>Processor</strong></div><span class="cf-arrow" aria-hidden="true">→</span>
 <div class="cf-node"><strong>Recorder</strong></div>
 </div>
-<div class="cf-feedback">← Completion must return before the sender’s timeout</div>
-<div class="cf-notes">
-<div class="cf-note"><strong>A timing dependency</strong>A slow write can delay completion beyond the sender’s timeout—even while the request is still being processed.</div>
-<div class="cf-note"><strong>A feedback loop</strong>The sender retries. More requests add load, which can create further delays and more retries.</div>
+<div class="cf-feedback">← If completion arrives after the timeout, the sender retries</div>
+<div class="cf-loop" aria-label="Reinforcing loop: delay leads to timeout, retry, additional load, and further delay">
+<span>Delay</span><b aria-hidden="true">→</b><span>Timeout</span><b aria-hidden="true">→</b><span>Retry</span><b aria-hidden="true">→</b><span>Additional load</span><b aria-hidden="true">→</b><span>Further delay</span>
 </div>
+<div class="cf-loop-return">↺ Further delay can trigger more timeouts and retries.</div>
 <div class="cf-result"><strong>Possible system behaviour:</strong> growing queues and repeated work, despite each component following its local rules.</div>
 </div>
 <figcaption><strong>Figure 1.</strong> An illustrative software system without coordinated retry handling. The behaviour depends on timing and feedback across component boundaries; inspecting the components separately does not establish how their combination behaves.</figcaption>
@@ -86,33 +86,36 @@ The technical performance of the solution is identical in both situations. Its c
 
 <style>
 .hospital-figure{margin:2.5rem 0;padding:1.5rem;border:1px solid #d6d8ce;border-radius:12px;background:#eeeee5;color:#293e36;font-family:'DM Sans',sans-serif}
-.hospital-figure *{box-sizing:border-box}.hospital-figure .hf-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#52665b;margin:0 0 .5rem}.hospital-figure h3{font-family:'Source Serif 4',serif;font-size:1.55rem;line-height:1.2;margin:0 0 1rem}.hf-intervention{padding:1rem;background:#dae6dc;border-radius:8px;font-size:.95rem;line-height:1.5;margin-bottom:1.2rem}.hf-intervention strong{display:block;color:#24563f;font-size:1.1rem}.hf-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.hf-case{background:#faf9f3;border:1px solid #d9dcd2;border-radius:8px;padding:1rem}.hf-case h4{font-size:1rem;line-height:1.4;margin:0 0 1rem;font-family:'DM Sans',sans-serif}.hf-case .hf-label{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:#697468;margin-bottom:.35rem}.hf-step{border:1px solid #d5d9d0;padding:.8rem;border-radius:6px;font-size:.9rem;line-height:1.4;background:#fffef9}.hf-step strong{display:block;margin-bottom:.25rem}.hf-step small{font-size:.8rem;display:block;color:#55685d}.hf-step.hf-faster{border-color:#91b19a;background:#edf4ec}.hf-step.hf-wait{border-color:#c5ad7d;background:#f4ecda}.hf-arrow{text-align:center;color:#6c7c70;font-size:1.25rem;line-height:1.5}.hf-outcome{border-top:2px solid #668d73;margin-top:1rem;padding-top:.8rem;font-size:.9rem;line-height:1.5}.hf-outcome strong{display:block}.hf-case:last-child .hf-outcome{border-color:#b19766}.hospital-figure figcaption{font-size:.82rem;line-height:1.5;color:#526357;margin-top:1rem;text-align:left}.hospital-figure figcaption strong{color:#354d40}@media(max-width:560px){.hf-grid{grid-template-columns:1fr}.hospital-figure{padding:1rem}}
+.hospital-figure *{box-sizing:border-box}.hospital-figure .hf-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#52665b;margin:0 0 .5rem}.hospital-figure h3{font-family:'Source Serif 4',serif;font-size:1.55rem;line-height:1.2;margin:0 0 1rem}.hf-intervention{padding:1rem;background:#dae6dc;border-radius:8px;font-size:.95rem;line-height:1.5;margin-bottom:1.2rem}.hf-intervention strong{display:block;color:#24563f;font-size:1.1rem}.hf-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.hf-case{background:#faf9f3;border:1px solid #d9dcd2;border-radius:8px;padding:1rem}.hf-case h4{font-size:1rem;line-height:1.4;margin:0 0 1rem;font-family:'DM Sans',sans-serif}.hf-case .hf-label{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:#697468;margin-bottom:.35rem}.hf-step{border:1px solid #d5d9d0;padding:.8rem;border-radius:6px;font-size:.9rem;line-height:1.4;background:#fffef9}.hf-step strong{display:block;margin-bottom:.25rem}.hf-step small{font-size:.8rem;display:block;color:#55685d}.hf-step.hf-faster{border-color:#91b19a;background:#edf4ec}.hf-step.hf-wait{border-color:#c5ad7d;background:#f4ecda}.hf-plus{text-align:center;color:#6c7c70;font-size:1.1rem;line-height:1.5}.hf-gate{border:1px solid #b8c5b7;border-top:0;border-radius:0 0 6px 6px;text-align:center;padding:.6rem .3rem;font-size:.75rem;line-height:1.4;margin:0 .5rem}.hf-shared{padding:.7rem 0 0;font-size:.85rem;color:#354d40;font-weight:600}.hf-arrow{text-align:center;color:#6c7c70;font-size:1.25rem;line-height:1.5}.hf-outcome{border-top:2px solid #668d73;margin-top:1rem;padding-top:.8rem;font-size:.9rem;line-height:1.5}.hf-outcome strong{display:block}.hf-case:last-child .hf-outcome{border-color:#b19766}.hospital-figure figcaption{font-size:.82rem;line-height:1.5;color:#526357;margin-top:1rem;text-align:left}.hospital-figure figcaption strong{color:#354d40}@media(max-width:560px){.hf-grid{grid-template-columns:1fr}.hospital-figure{padding:1rem}}
 </style>
 <figure class="hospital-figure" id="hospital-figure" aria-labelledby="hospital-figure-title">
 <p class="hf-kicker">From performance to value</p>
 <h3 id="hospital-figure-title">The same time saving. Different consequences.</h3>
 <div class="hf-intervention"><strong>80% less time to transfer patient information</strong>The technical improvement is identical in both situations.</div>
 <div class="hf-grid">
-<section class="hf-case" aria-label="Information transfer is the bottleneck">
-<h4><span class="hf-label">Situation A</span>Information is holding up discharge</h4>
-<div class="hf-step">Physician authorization<br><small>Already available</small></div>
+<section class="hf-case" aria-label="Information is the last prerequisite">
+<h4><span class="hf-label">Situation A</span>Information is ready last</h4>
+<div class="hf-step hf-faster"><strong>Information ready</strong><small>Automation brings this point forward</small></div>
+<div class="hf-plus" aria-hidden="true">+</div>
+<div class="hf-step"><strong>Authorization ready</strong><small>Already available</small></div>
+<div class="hf-gate">Both prerequisites must be ready</div>
 <div class="hf-arrow" aria-hidden="true">↓</div>
-<div class="hf-step hf-faster"><strong>Information transfer</strong><small>Discharge-blocking delay reduced</small></div>
-<div class="hf-arrow" aria-hidden="true">↓</div>
-<div class="hf-step"><strong>Patient can leave sooner</strong><small>Once the remaining discharge steps are complete</small></div>
+<div class="hf-step"><strong>Discharge can proceed sooner</strong><small>Assuming other discharge requirements are met</small></div>
 <div class="hf-outcome"><strong>Bed may become available sooner</strong>The improvement can contribute to hospital capacity.</div>
 </section>
-<section class="hf-case" aria-label="Physician authorization is the bottleneck">
-<h4><span class="hf-label">Situation B</span>Authorization is holding up discharge</h4>
-<div class="hf-step hf-faster"><strong>Information transfer</strong><small>Completed sooner</small></div>
+<section class="hf-case" aria-label="Authorization is the last prerequisite">
+<h4><span class="hf-label">Situation B</span>Authorization is ready last</h4>
+<div class="hf-step hf-faster"><strong>Information ready</strong><small>Automation brings this point forward</small></div>
+<div class="hf-plus" aria-hidden="true">+</div>
+<div class="hf-step hf-wait"><strong>Authorization ready</strong><small>Still waiting for the physician</small></div>
+<div class="hf-gate">Both prerequisites must be ready</div>
 <div class="hf-arrow" aria-hidden="true">↓</div>
-<div class="hf-step hf-wait"><strong>Waiting for physician authorization</strong><small>The main delay remains</small></div>
-<div class="hf-arrow" aria-hidden="true">↓</div>
-<div class="hf-step"><strong>Discharge still waits</strong><small>Faster information does not resolve this dependency</small></div>
+<div class="hf-step"><strong>Discharge still waits</strong><small>Authorization remains the limiting prerequisite</small></div>
 <div class="hf-outcome"><strong>Little change in bed availability</strong>The task improves, but the limiting delay persists.</div>
 </section>
 </div>
-<figcaption><strong>Figure 2.</strong> A task-level gain contributes to a wider outcome when it reduces a delay that matters to that outcome. These simplified dependency paths illustrate the two situations; they do not prescribe a fixed clinical sequence or quantify a capacity gain.</figcaption>
+<div class="hf-shared">Administrative time is saved in both situations.</div>
+<figcaption><strong>Figure 2.</strong> The same prerequisites apply in both situations; what changes is which one is ready last. This simplified comparison illustrates a dependency, not a fixed clinical sequence or a quantified capacity gain.</figcaption>
 </figure>
 
 The narrower boundary is perfectly appropriate for evaluating the performance of the software. It is insufficient for evaluating its contribution to hospital capacity.
@@ -149,7 +152,7 @@ If a problem belongs to a larger system, does solving it require intervening in 
 
 Not necessarily.
 
-It is useful to distinguish three boundaries:
+For the practical question of where to intervene, I find it useful to distinguish three boundaries:
 
 * The boundary of value: the outcomes and interests against which we evaluate an improvement.
 * The boundary of understanding: the relationships we need to investigate to assess how an intervention affects those outcomes.
@@ -213,6 +216,8 @@ If a plausible downstream consequence, upstream dependency, or excluded stakehol
 
 If additional understanding is unlikely to change the decision, further investigation may have diminishing value.
 
+This judgment should also be tested from the perspective of people affected by the intervention, especially those absent from the original assessment.
+
 This is not a precise stopping rule. We cannot always anticipate the significance of what we have excluded. Nevertheless, it provides a direction: expand the boundary where the uncertainty is consequential, rather than expanding it indiscriminately.
 
 Moreover, the purpose of the inquiry may itself evolve. Discovering an unexpected relationship can lead us to reconsider not only the boundary but also the original question.
@@ -239,5 +244,5 @@ Before asking how to solve a problem, it may therefore be worth examining a deci
 
 ## References
 
-* Donella H. Meadows. Thinking in Systems: A Primer (2008). Chapter 4: Why Systems Surprise Us.
-* Werner Ulrich. A Mini-Primer of Boundary Critique.
+* Donella H. Meadows. [Thinking in Systems: A Primer](https://www.gc.soton.ac.uk/files/2015/01/Thinking-in-Systems-A-Primer-Donella-H.-Meadows-112-127.pdf) (2008). Chapter 4: Why Systems Surprise Us. Complexity quotation: p. 95; opening quotation: p. 97.
+* Werner Ulrich. [A Mini-Primer of Boundary Critique](https://wulrich.com/boundary_critique.html).

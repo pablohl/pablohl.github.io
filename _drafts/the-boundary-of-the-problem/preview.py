@@ -9,11 +9,16 @@ root=Path(__file__).resolve().parents[2]
 source=(root/'_drafts/the-boundary-of-the-problem.md').read_text().split('---',2)[2].strip()
 parts=source.split('\n\n')
 title=parts.pop(0).removeprefix('# ')
+def inline(text):
+    return re.sub(r'\[([^\]]+)\]\((https?://[^)]+)\)', r'<a href="\2">\1</a>', escape(text))
 blocks=[]
 for part in parts:
     if part.startswith('<style>'): blocks.append(part)
+    elif part.startswith('>'):
+        quote='\n'.join(line.removeprefix('>').removeprefix(' ') for line in part.splitlines())
+        blocks.append('<blockquote>'+''.join('<p>'+inline(paragraph)+'</p>' for paragraph in quote.split('\n\n'))+'</blockquote>')
     elif part.startswith('## '): blocks.append('<h2>'+escape(part[3:])+'</h2>')
-    elif part.startswith('* '): blocks.append('<ul>'+''.join('<li>'+escape(line[2:])+'</li>' for line in part.splitlines())+'</ul>')
+    elif part.startswith('* '): blocks.append('<ul>'+''.join('<li>'+inline(line[2:])+'</li>' for line in part.splitlines())+'</ul>')
     else: blocks.append('<p>'+escape(part)+'</p>')
 template=(root/'posts/problems-at-the-boundary/index.html').read_text()
 header=re.search(r'<header class="editorial-header">.*?</header>',template,re.S).group()
