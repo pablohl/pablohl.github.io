@@ -41,8 +41,9 @@
 <meta name="twitter:image" content="https://pablohl.github.io/img/posts/social/the-boundary-of-the-problem.jpg">
 <meta name="twitter:image:alt" content="Pablo Hernandez Leal beside the title “The Boundary of the Problem”.">
 <!-- social-preview:end -->
+<link rel="stylesheet" href="/posts/the-boundary-of-the-problem/style.css?v=20261209">
 </head>
-<body id="page">
+<body id="page" class="boundary-essay">
 	<header class="editorial-header">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="editorial-header__inner section-inner">
@@ -58,16 +59,17 @@
     </nav>
   </div>
 </header>
-	<main class="site-main section-inner animated fadeIn faster" id="main-content" tabindex="-1">
-		<article class="thin">
-			<header class="post-header"><div class="post-meta"><span>Dec 9, 2026</span></div><h1>The Boundary of the Problem</h1></header>
+	<main class="site-main section-inner boundary-layout" id="main-content" tabindex="-1">
+		<aside class="essay-contents"><nav aria-label="In this essay"><p>In this essay</p><a href="#the-necessity-of-boundaries">The necessity of boundaries</a><a href="#from-performance-to-value">From performance to value</a><a href="#facts-values-and-boundaries">Facts, values, and boundaries</a><a href="#understanding-and-intervention">Understanding and intervention</a><a href="#how-far-should-we-expand-the-boundary">How far should we expand the boundary?</a><a href="#the-boundary-as-a-decision">The boundary as a decision</a><a href="#references">References</a></nav></aside>
+<article>
+			<header class="post-header article-header"><div class="post-meta"><time datetime="2026-12-09">December 9, 2026</time><span>9 min read</span></div><h1>The Boundary of the Problem</h1><p class="post-subtitle">How the boundaries we draw shape what we understand, where we intervene, and what counts as an improvement.</p><details class="mobile-contents"><summary>In this essay</summary><nav aria-label="Essay sections"><a href="#the-necessity-of-boundaries">The necessity of boundaries</a><a href="#from-performance-to-value">From performance to value</a><a href="#facts-values-and-boundaries">Facts, values, and boundaries</a><a href="#understanding-and-intervention">Understanding and intervention</a><a href="#how-far-should-we-expand-the-boundary">How far should we expand the boundary?</a><a href="#the-boundary-as-a-decision">The boundary as a decision</a><a href="#references">References</a></nav></details></header>
 			<div class="content">
 <blockquote><p>There are no separate systems. The world is a continuum. Where to draw a boundary around a system depends on the purpose of the discussion—the questions we want to ask.</p><p>— Donella Meadows, Thinking in Systems</p></blockquote>
 <p>When faced with a problem, we tend to direct our attention toward finding a solution. We gather information, identify constraints, compare alternatives, and attempt to determine which intervention would produce the best result.</p>
 <p>We often assume we have already defined the problem adequately.</p>
 <p><strong>But defining a problem requires making decisions about what belongs to it.</strong> We select certain activities, relationships, and consequences as relevant while leaving others outside our analysis.</p>
 <p>These decisions establish the boundary of the problem.<sup id="fnref-boundaries"><a href="#fn-boundaries" role="doc-noteref" aria-label="Footnote 1: earlier posts on boundaries">1</a></sup> They influence not only the solutions we consider but also our understanding of what makes the problem worth solving.</p>
-<h2>The necessity of boundaries</h2>
+<h2 id="the-necessity-of-boundaries">The necessity of boundaries</h2>
 <p>Our capacity to understand reality is limited. We cannot simultaneously account for every relationship, dependency, and consequence of an intervention.</p>
 <p>We therefore introduce boundaries. We divide organizations into departments, software into components, and scientific inquiry into disciplines. By isolating parts of a system, we make them easier to understand.</p>
 <p>But decomposition has a cost.</p>
@@ -107,7 +109,7 @@
 <figcaption><strong>Figure 1.</strong> An illustrative software system without coordinated retry handling. The behaviour depends on timing and feedback across component boundaries; inspecting the components separately does not establish how their combination behaves.</figcaption>
 </figure>
 <p>We still need boundaries to make a system understandable. Where we draw them depends on what we want to explain.</p>
-<h2>From performance to value</h2>
+<h2 id="from-performance-to-value">From performance to value</h2>
 <p>Imagine a hospital where nurses copy patient information between systems. New software cuts the time spent on that task by 80 percent, freeing nurses for other work.</p>
 <p>Will it also make beds available sooner? That depends on what is holding up discharge. Compare the two situations below.</p>
 <style>
@@ -147,7 +149,7 @@
 <p><strong>Saving nurses’ time does not, by itself, tell us whether more beds will become available.</strong></p>
 <p>Measuring the task tells us how much time the software saves. To judge its effect on bed availability, we need to examine the discharge process.</p>
 <p>It is easy to measure a faster task and assume the whole process works better. To know whether it does, we need to see how that task affects the rest of the process.</p>
-<h2>Facts, values, and boundaries</h2>
+<h2 id="facts-values-and-boundaries">Facts, values, and boundaries</h2>
 <p>In the hospital example, we chose an outcome—bed availability—and asked whether automation would help achieve it. <strong>But choosing the outcome is itself a judgment.</strong> Nurses may value less administrative work even when patients cannot leave sooner.</p>
 <p>Whose experience should count when we judge an improvement?</p>
 <p>Consider a city introducing an automated system for managing traffic signals.</p>
@@ -176,7 +178,7 @@
 <p>An assessment that counts only drivers’ travel times would miss the cost to pedestrians. Once their waiting time counts too, we have to decide whether the benefit to drivers justifies that cost.</p>
 <p>People could agree on exactly how much time each group gains or loses and still disagree about whether the change is worthwhile. More accurate measurements alone would not settle that disagreement: it also concerns whose time matters and how we weigh the trade-off.</p>
 <p>This is the question Werner Ulrich examines through boundary critique: how our choice of boundaries shapes both the evidence we consider and what we count as an improvement.</p>
-<h2>Understanding and intervention</h2>
+<h2 id="understanding-and-intervention">Understanding and intervention</h2>
 <p>If a problem belongs to a larger system, does solving it require intervening in that entire system?</p>
 <p>Not necessarily.</p>
 <p>To organize these questions, we can distinguish three boundaries:</p>
@@ -214,7 +216,7 @@
 <p>Returning to the hospital, we might need to understand the discharge process to judge the value of automating just one task. That investigation could show that a small change would help patients leave sooner, or that another delay would prevent it from doing so.</p>
 <p>A narrow assessment can overestimate the software’s value by assuming that faster paperwork will free beds sooner. It can also underestimate its value by counting only nurses’ time saved and overlooking the benefit to patients waiting for a bed.</p>
 <p><strong>Understanding a larger system is not a commitment to changing it. It helps us judge what a smaller change is worth.</strong></p>
-<h2>How far should we expand the boundary?</h2>
+<h2 id="how-far-should-we-expand-the-boundary">How far should we expand the boundary?</h2>
 <p>If broader boundaries can reveal important relationships, why not continually expand them?</p>
 <p>Because understanding has a cost.</p>
 <p>To investigate more dependencies, we need time to gather information and work through disagreements. Not every relationship affects the decision we are trying to make.</p>
@@ -248,7 +250,7 @@
 <p>This is not a precise stopping rule. We cannot always anticipate the significance of what we have excluded. Nevertheless, it provides a direction: expand the boundary where the uncertainty is consequential, rather than expanding it indiscriminately.</p>
 <p>Moreover, the purpose of the inquiry may itself evolve. Discovering an unexpected relationship can lead us to reconsider not only the boundary but also the original question.</p>
 <p>We may need to revise the problem as we investigate possible solutions.</p>
-<h2>The boundary as a decision</h2>
+<h2 id="the-boundary-as-a-decision">The boundary as a decision</h2>
 <p>We often accept the scope of a problem as it is presented to us.</p>
 <p>A department reports an inefficiency. A customer requests a feature. A performance metric reveals an undesirable result. Each provides a legitimate perspective, but none necessarily establishes the appropriate boundary for making a decision.</p>
 <p>Artificial intelligence is reducing the implementation cost of certain kinds of software, making more interventions technically and economically feasible.</p>
@@ -257,7 +259,7 @@
 <p>Boundaries are necessary because we cannot understand everything. Their usefulness, however, depends on what we are trying to understand.</p>
 <p>Before asking how to solve a problem, it may therefore be worth examining a decision we have often already made without realizing it: where the problem begins and where it ends.</p>
 <p>⸻</p>
-<h2>References</h2>
+<h2 id="references">References</h2>
 <ul><li>Donella H. Meadows. <a href="https://www.gc.soton.ac.uk/files/2015/01/Thinking-in-Systems-A-Primer-Donella-H.-Meadows-112-127.pdf">Thinking in Systems: A Primer</a> (2008). Chapter 4: Why Systems Surprise Us. Complexity quotation: p. 95; opening quotation: p. 97.</li><li>Werner Ulrich. <a href="https://wulrich.com/boundary_critique.html">A Mini-Primer of Boundary Critique</a>.</li></ul>
 <aside id="fn-boundaries" role="doc-footnote"><p><sup>1</sup> In <a href="https://pablohl.github.io/posts/problems-at-the-boundary/">Problems at the Boundary</a>, I explored what specialists can miss between their areas of expertise. <a href="https://pablohl.github.io/posts/crossing-boundaries/">Crossing Boundaries</a> considers how much we need to learn about another field to recognize those gaps. Here, the question is how we choose the boundary of the problem itself. <a href="#fnref-boundaries" aria-label="Return to footnote reference">↩</a></p></aside>
 </div>

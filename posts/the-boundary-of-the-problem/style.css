@@ -1,0 +1,22 @@
+/* Essay layout follows the delegation essay; shared tokens remain in editorial.css. */
+.boundary-essay .boundary-layout{max-width:1040px;display:grid;grid-template-columns:145px minmax(0,1fr);gap:36px;align-items:start;padding-top:var(--page-top)}
+.boundary-layout article{min-width:0;width:100%}
+.boundary-essay .essay-contents{position:sticky;top:36px;padding-top:8px;font:var(--font-meta)/1.5 var(--font-sans)}
+.essay-contents nav{display:flex;flex-direction:column;gap:5px}
+.essay-contents p{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--color-text-secondary);margin:0 0 17px}
+.essay-contents a{display:block;padding:8px 0 8px 13px;border-left:1px solid var(--color-border);font-size:.8125rem;color:var(--color-text-secondary);text-decoration:none}
+.essay-contents a:hover,.essay-contents a:focus-visible{color:var(--color-accent);border-left-color:var(--color-accent)}
+.boundary-essay .article-header{max-width:var(--reading-width);margin:0 auto var(--space-5);padding-bottom:var(--space-4);border-bottom:1px solid var(--color-border)}
+.boundary-essay .post-meta{display:flex;flex-wrap:wrap;gap:.65rem 1rem}
+.boundary-essay .article-header h1{margin-top:.65rem}
+.boundary-essay .post-subtitle{color:var(--color-text-secondary);margin-bottom:0}
+.boundary-essay .content{max-width:none;width:100%}
+.boundary-essay .content>p,.boundary-essay .content>h2,.boundary-essay .content>ul,.boundary-essay .content>blockquote,.boundary-essay .content>aside{max-width:var(--reading-width);margin-left:auto;margin-right:auto}
+.boundary-essay .content>p{margin-bottom:1.25rem}
+.boundary-essay .content>h2{font:600 1.75rem/1.25 var(--font-serif);letter-spacing:-.02em;margin-top:var(--space-6);margin-bottom:var(--space-3);scroll-margin-top:24px;text-wrap:balance}
+.boundary-essay .content>figure{width:100%;box-sizing:border-box}
+.boundary-essay .post-nav{grid-column:2;width:100%}
+.boundary-essay .mobile-contents{display:none}
+@media(max-width:1050px){.boundary-essay .boundary-layout{display:block}.boundary-essay .essay-contents{display:none}.boundary-essay .mobile-contents{display:block;margin-top:23px;border-bottom:1px solid var(--color-border);padding-bottom:10px;font-family:var(--font-sans)}.mobile-contents summary{padding:12px 0;font-size:var(--font-meta);cursor:pointer}.mobile-contents nav{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin:8px 0}.mobile-contents a{padding:13px 0;font-size:var(--font-meta);min-height:44px}.boundary-essay .article-header{border-bottom:0;padding-bottom:0}}
+@media(max-width:600px){.boundary-essay .article-header h1{font-size:2rem}.boundary-essay .content>h2{font-size:1.6rem}.mobile-contents nav{grid-template-columns:1fr}}
+@media print{.boundary-essay .essay-contents,.boundary-essay .mobile-contents{display:none}.boundary-essay .boundary-layout{display:block}}
