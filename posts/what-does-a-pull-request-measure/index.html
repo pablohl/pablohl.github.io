@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon-32x32.png">
+<link rel="stylesheet" href="/css/style.min.037b6ee8f8c1baab6a3d0a9da11c3ff18a7552471f16c59fd98538d5ce99208b.css">
+<link rel="stylesheet" href="/css/editorial.css?v=20261111dotnudge">
+<link rel="stylesheet" href="/posts/when-does-adding-agents-help/style.css?v=20261107decision">
+<script src="/js/editorial-nav.js?v=20261104playground" defer></script>
+<title>Is AI Changing What We Measure in Software Engineering?</title>
+	<meta name="theme-color" content="#F6F2EA">
+	<meta itemprop="name" content="Is AI Changing What We Measure in Software Engineering?">
+	<meta itemprop="description" content="Three interactive examples explore how coding agents affect pull request counts, what customers can do and how much time the whole team spends.">
+	<meta itemprop="datePublished" content="2026-12-21T00:00:00-05:00">
+	<meta itemprop="dateModified" content="2026-12-21T00:00:00-05:00">
+	<meta property="og:title" content="Is AI Changing What We Measure in Software Engineering?">
+	<meta property="og:description" content="Three interactive examples explore how coding agents affect pull request counts, what customers can do and how much time the whole team spends.">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://pablohl.github.io/posts/what-does-a-pull-request-measure/">
+	<meta property="article:section" content="posts">
+	<meta property="article:published_time" content="2026-12-21T00:00:00-05:00">
+	<meta name="twitter:title" content="Is AI Changing What We Measure in Software Engineering?">
+	<meta name="twitter:description" content="Three interactive examples explore how coding agents affect pull request counts, what customers can do and how much time the whole team spends.">
+<link rel="canonical" href="https://pablohl.github.io/posts/what-does-a-pull-request-measure/">
+<meta name="description" content="Three interactive examples explore how coding agents affect pull request counts, what customers can do and how much time the whole team spends.">
+<script defer src="/js/post-actions.js"></script>
+<link rel="stylesheet" href="style.css">
+<script defer src="comparison.js"></script>
+<!-- social-preview:start -->
+<meta property="og:image" content="https://pablohl.github.io/img/posts/social/what-does-a-pull-request-measure.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A solid green bar and five smaller blocks span the same length above a brass ruler.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pablohl.github.io/img/posts/social/what-does-a-pull-request-measure.jpg">
+<meta name="twitter:image:alt" content="A solid green bar and five smaller blocks span the same length above a brass ruler.">
+<!-- social-preview:end -->
+</head><body id="page"><header class="editorial-header">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="editorial-header__inner section-inner">
+    <a class="editorial-header__brand" href="/">Pablo Hernandez Leal</a>
+    <button class="editorial-header__menu" type="button" aria-controls="editorial-navigation" aria-expanded="false">Menu</button>
+    <nav class="editorial-header__nav" id="editorial-navigation" aria-label="Primary navigation">
+      <a href="/about/"><span class="nav-label">About</span></a>
+      <a href="/posts/"><span class="nav-label">Writing</span></a>
+      <a href="/experiments/"><span class="nav-label">Experiments</span></a>
+      <a href="/about/#research"><span class="nav-label">Research</span></a>
+      <a href="/toolbox/"><span class="nav-label">Toolbox</span></a>
+      <a href="/playground/"><span class="nav-label">Playground</span></a>
+    </nav>
+  </div>
+</header>
+<main class="site-main section-inner measure-layout" id="main-content" tabindex="-1">
+<nav class="measure-nav" aria-label="In this essay"><strong>In this essay</strong><a href="#split">Counting PRs</a><a href="#my-approach">What changed?</a><a href="#effort">Team hours</a><a href="#decisions">Team productivity</a><a href="#attribution">AI’s contribution</a></nav>
+<article class="research-essay pr">
+<header class="post-header">
+<p class="eyebrow"><time datetime="2026-12-21">December 21, 2026</time> · 7 min read</p>
+<h1>Is AI Changing <em>What We Measure</em> in Software Engineering?</h1>
+<p class="post-subtitle">How do we know if AI is making our engineering team more productive?</p>
+<details class="measure-menu"><summary>In this essay</summary><a href="#split">Counting PRs</a><a href="#my-approach">What changed?</a><a href="#effort">Team hours</a><a href="#decisions">Team productivity</a><a href="#attribution">AI’s contribution</a></details>
+</header>
+<section class="section"><div class="reading">
+<h2>What does a pull request measure?</h2>
+<p>Two lines on <a href="https://x.com/jmwind/status/2133007274528379291">a chart from Shopify’s engineering team</a> move in directions I’d love to see together. Engineers merged more pull requests each week, and the team recorded fewer serious incidents per 10,000 merged pull requests.</p>
+<p>It’s tempting to look at those two lines and conclude that the team is delivering more software while making it safer. I wondered how much we could change both lines just by dividing up the same work differently.</p>
+</div></section>
+<section class="section" id="split"><div class="reading">
+<h2>One change, how many pull requests?</h2>
+<p>Suppose we’re adding a requirement that a second person approve a payment before money leaves the account. We could implement the whole change in a single pull request (PR). Or we could ask a coding agent to prepare five separate PRs, one each for the database, permission checks, approval screen, notifications and audit history.</p>
+<p>Either way, the customer gets the same safeguard. Now imagine we deliver the same 100 changes in a month. What would the graph look like if we went from one PR per change to five and had exactly the same number of incidents?</p>
+</div>
+<figure class="lab">
+<figcaption><strong>Can both lines improve with the same work?</strong><br>Keep incidents at two and vary the PRs per change. Both months include the same 100 changes.</figcaption>
+<div class="controls" hidden>
+<label for="parts">PRs per change <output id="count">5</output></label>
+<input type="range" min="1" max="5" value="5" id="parts">
+<label for="events">Incidents this month <output id="total">2</output></label>
+<input type="range" min="0" max="10" value="2" id="events">
+</div>
+<div class="comparison" hidden>
+<div class="key"><span>Merged PRs <b id="volumeChange"></b></span><span>Incidents per 10,000 PRs <b id="rateChange"></b></span></div>
+<div class="plot" aria-hidden="true">
+<div class="ticks"><span>5×</span><span>4×</span><span>3×</span><span>2×</span><span>1×</span><span>0</span></div>
+<svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100">
+<path d="M0 0H100 M0 20H100 M0 40H100 M0 60H100 M0 100H100" stroke="#bccbbf" vector-effect="non-scaling-stroke"/>
+<path d="M0 80H100" stroke="#637569" vector-effect="non-scaling-stroke"/>
+<line id="blue" x1="0" y1="80" x2="100" stroke="#175987" stroke-width="4" vector-effect="non-scaling-stroke"/>
+<line id="orange" x1="0" y1="80" x2="100" stroke="#b0460b" stroke-width="3" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="ends"><span>Before</span><span>This month</span></div>
+</div>
+<div class="scale">Each line starts at 1× its own baseline. When both change by the same percentage, the lines overlap.</div>
+</div>
+<div class="rows">
+<div>For one change</div><b>Before</b><b>This month</b>
+<span>PRs</span><i></i><i id="pieces"></i>
+<div class="span">For all 100 changes</div>
+<span>Merged PRs</span><b>100</b><b id="merged">500</b>
+<span>Incidents</span><b>2</b><b id="incidents">2</b>
+<span>Incidents per 10,000 PRs</span><b>200</b><b id="rate">40</b>
+</div>
+<div aria-live="polite" id="result">The incident rate fell 80%. The team recorded the same number of incidents.</div>
+<details><summary>How the rate works</summary>Divide incidents by merged PRs and multiply by 10,000. With five PRs per change, 2 ÷ 500 × 10,000 gives 40. This scales the rate for comparison even though the team merged only 500 PRs.</details>
+</figure>
+<div class="reading">
+<p>Try five PRs per change and four incidents. The incident count doubles, yet the rate per PR falls by 60%.</p>
+<p>At Shopify, <a href="https://news.sulat.com/2026/12/17/shopify-pr-incidents/">JP Caparas estimated from the chart</a> that serious incidents also fell in absolute terms. I find that encouraging.</p>
+</div></section>
+<section class="section"><div class="reading">
+<h2>What would greater productivity look like?</h2>
+<p>Both lines can move in the direction we want just because we split up the work. Now imagine both lines stay flat, but the team delivers the same safeguard with half the engineering hours and the same quality. The graph would miss that gain entirely.</p>
+<p>I’d look for either of two improvements. Can the team deliver comparable work in fewer hours, or more work in the same hours, while maintaining quality? Either way, we need to agree on what counts as comparable work.</p>
+</div></section>
+<section class="section"><div class="reading">
+<h2 id="my-approach">What did those extra PRs deliver?</h2>
+<p id="capabilities">I’d start with what customers can do. Is payment approval one feature? Or is it two, since an employee submits a payment and a colleague approves it? If I count one way this month and another way next month, I’ve recreated the PR problem in my own spreadsheet.</p>
+<p>One idea I’d borrow from <a href="https://cosmic-sizing.org/">COSMIC</a>, a method for measuring functional size, is to follow the information the software handles for one person’s goal.</p>
+<p>Take the reviewer’s decision. The product receives it, reads the payment and the reviewer’s permissions, saves the decision and returns a confirmation. That’s five data movements. Reading the payment and reading permissions count separately because they involve different information.</p>
+<p>There are two counts worth keeping. How many movements does the approval process require today? How many did the team add or revise this month? A new rule can change when the product saves a decision without adding a single movement.</p>
+</div>
+<figure class="lab approval" id="approval">
+<figcaption><strong>Which changes would you count?</strong><br>Start with an earlier version that allows self-approval. One PR, five data movements.</figcaption>
+<div id="options" hidden>
+<p>Split the work into five PRs. Then add the account balance. Which count changes each time?</p>
+<label><input type="checkbox" id="splitWork">Split the work across five PRs</label>
+<label><input type="checkbox" id="service">Move permissions to an internal service</label>
+<label><input type="checkbox" id="balance">Show the available account balance with the confirmation</label>
+<label for="rule">Who can approve a payment?</label>
+<select id="rule"><option value="none">Allow self-approval</option><option value="new">Add a rule against self-approval</option><option value="fix">Fix a broken self-approval check</option></select>
+</div>
+<div class="tally" aria-live="polite"><span>Merged PRs<strong id="work">1</strong></span><span>Total data movements<strong id="score">5</strong></span><span>Added or revised<strong id="changed">0</strong></span></div>
+<div class="movement-list">
+<div><b>Entry</b><span>Reviewer’s decision</span><strong>1</strong></div>
+<div><b>Read</b><span>Payment<br>Reviewer’s permissions<span class="extra" hidden>Account balance</span></span><strong id="reads">2</strong></div>
+<div><b>Write</b><span>Saved decision</span><strong>1</strong></div>
+<div><b>Exit</b><span>Confirmation<span class="extra" hidden>Account balance</span></span><strong id="exits">1</strong></div>
+</div>
+<div id="why" aria-live="polite">One PR, with the permission check inside the application. The decision counts twice because the product receives it and then stores it.</div>
+<small>Illustrative, COSMIC-inspired estimate. For each goal, count each group of data once per direction across the whole product.</small>
+</figure>
+<div class="reading">
+<p>Try both ways of blocking self-approval. The code could be identical. The difference is in what you promised customers yesterday.</p>
+<p>If the policy changes today, the team revises one movement. The application must now reject the submitter’s approval before saving it. If the policy always required a second person, the team is fixing a bug. In both cases, assume the application already knows both identities.</p>
+<p>Showing the balance adds two movements. Fixing a defect that lets someone approve their own payment adds none. Which change would you rather have your team deliver?</p>
+</div></section>
+<section class="section" id="effort"><div class="reading">
+<h2>Where did the time go?</h2>
+<p>Two approval rules can use the same data even if one has a dozen exceptions for joint accounts. The movement count tells us little about the effort involved.</p>
+<p>Suppose a coding agent helps a developer implement our original safeguard in five hours instead of twelve. How many of those seven hours did the team save?</p>
+</div>
+<figure class="lab effort">
+<figcaption><strong>Seven hours saved on implementation</strong><br>Illustrative person-hours for the same safeguard. Both versions pass the same acceptance tests. The team merges one PR without AI and five with AI.</figcaption>
+<div class="cases" hidden>
+<div>Change how much review and correction the five PRs need.</div>
+<div role="group" aria-label="Review and correction scenarios">
+<button type="button" aria-pressed="true">Light review</button>
+<button type="button" aria-pressed="false">More review</button>
+<button type="button" aria-pressed="false">Extra rework</button>
+</div></div>
+<div class="hours" aria-hidden="true">
+<div>Without AI <b>16 h</b></div>
+<div class="track"><i style="width:60%"></i><i style="width:15%"></i><i style="width:5%"></i></div>
+<div>With AI <b id="timeLabel">10 h</b></div>
+<div class="track" id="aiBar"><i style="width:25%"></i><i style="width:20%"></i><i style="width:5%"></i></div>
+</div>
+<table aria-label="Team effort in person-hours">
+<thead><tr><th scope="col">Hours</th><th scope="col">Without AI</th><th scope="col">With AI</th></tr></thead>
+<tbody>
+<tr><th scope="row">Implementation</th><td>12</td><td>5</td></tr>
+<tr><th scope="row">Review</th><td>3</td><td id="reviewTime">4</td></tr>
+<tr><th scope="row">Corrections</th><td>1</td><td id="fixTime">1</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Team total</th><td>16</td><td id="teamTime">10</td></tr></tfoot>
+</table>
+<div id="timeResult" aria-live="polite">The team saves 6 hours, using 37.5% fewer hours overall.</div>
+<noscript>With 8 hours of review and 3 of corrections, the team uses 16 hours. With 9 and 5, it uses 19.</noscript>
+</figure>
+<div class="reading">
+<p>All three scenarios produce the same PR graph and the same 58% drop in implementation time. The difference shows up in someone else’s work.</p>
+<p>Ask the reviewer how they checked the five pieces together. They can see that the screen hides the approval button from the person who submitted the payment. Checking that the API rejects the same request takes additional work.</p>
+</div></section>
+<section class="section" id="decisions"><div class="reading">
+<h2>Has the engineering team become more productive?</h2>
+<p>To see whether the time savings hold across the team, you might compare three months before adopting agents with three months afterward. Choose a period long enough to cover several releases and enough similar requests to make a fair comparison.</p>
+<p>I’d sample the original requests. If you sample PRs, a change split into five pieces gets five chances to turn up. Compare fixes with fixes and new capabilities with new capabilities. Check whether unfinished work piled up or a major release changed the mix.</p>
+<p>Use the date customers gained access. If the team merged a rule in March and enabled it in May, customers waited two months. Keep that wait separate from the hours people worked.</p>
+<aside>
+<h3>Four questions for your next review</h3>
+<p><strong>Did labor productivity improve?</strong> Look for more comparable work per team hour, including review and corrections. Check quality over the same follow-up period for each release. For payments, compare incorrect approvals per payment attempt.</p>
+<p><strong>Did we save money?</strong> Compare labor and tooling costs for equivalent work. Agent fees can outweigh the hours saved.</p>
+<p><strong>Did customers benefit?</strong> Check who used the safeguard and whether fewer customers experienced unauthorized payments.</p>
+<p><strong>How much credit does AI deserve?</strong> What else changed in the team, the work or the tools during those months?</p>
+</aside>
+</div></section>
+<section class="section" id="attribution"><div class="reading">
+<h2>How much of the improvement came from AI?</h2>
+<p>Suppose the team automated permission tests the week it adopted coding agents. Reviews got faster. Comparing the two periods won’t tell you how much time each change saved. And if the team took on more complex rules, the agents could have helped even as delivery times rose.</p>
+<p>Where possible, group upcoming requests by type and difficulty. Within each group, randomly assign requests to developers working with or without agent assistance during the same period. Use the same review standards and compare total team hours and defects, including rework.</p>
+<p>Otherwise, say what you observed and what else changed. “We delivered comparable approval rules with fewer team hours after adopting agents” is useful even if you can’t say how many hours the agents saved.</p>
+<p>If we had merged those five PRs into one, what evidence of improvement would remain?</p>
+<p>AI may be making us more productive while making some of our traditional productivity metrics less comparable.</p>
+</div></section>
+			<!-- related-reading:start -->
+<section class="editorial-related-reading" aria-labelledby="related-reading-title">
+  <h2 id="related-reading-title">Related reading</h2>
+  <ul>
+    <li><a href="/posts/the-metric-can-be-right/"><strong>The Metric Can Be Right and the Decision Can Still Be Wrong</strong><span>How a correct measurement can lead to a poor decision.</span></a></li>
+    <li><a href="/posts/what-happens-when-you-tell-a-coding-agent-to-do-less/"><strong>What happens when you tell a coding agent to do less?</strong><span>What an agent may give up to produce a smaller change.</span></a></li>
+  </ul>
+</section>
+<!-- related-reading:end -->
+			<hr class="post-end">
+<!-- post-conversation:start -->
+<aside class="post-conversation" aria-label="Respond and share">
+  <p>Have a different take? <a href="mailto:hleal.pablo@gmail.com?subject=Re%3A%20Is%20AI%20Changing%20What%20We%20Measure%20in%20Software%20Engineering%3F&amp;body=Post%3A%20https%3A%2F%2Fpablohl.github.io%2Fposts%2Fwhat-does-a-pull-request-measure%2F%0A%0A">Reply by email</a>.</p>
+  <div class="post-share-actions" hidden>
+    <button type="button" data-copy-link>Copy link</button>
+    <button type="button" data-share-link hidden>Share</button>
+    <span class="post-share-status" role="status" aria-live="polite"></span>
+  </div>
+</aside>
+<!-- post-conversation:end -->
+<footer class="post-info"><p>Pablo</p><p>Dec 21, 2026</p></footer>
+</article><nav class="post-nav thin" aria-label="Post navigation"><a href="/posts/">← All writing</a></nav></main>
+<footer id="site-footer" class="section-inner thin"><p>&copy; 2026 <a href="/about/">Pablo Hernandez Leal</a> &#183; <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></p></footer></body></html>

@@ -1,4 +1,24 @@
 {
+  "what-does-a-pull-request-measure": [
+    {
+      "post": "the-metric-can-be-right",
+      "reason": "How a correct measurement can lead to a poor decision."
+    },
+    {
+      "post": "what-happens-when-you-tell-a-coding-agent-to-do-less",
+      "reason": "What an agent may give up to produce a smaller change."
+    }
+  ],
+  "the-boundary-of-the-problem": [
+    {
+      "post": "crossing-boundaries",
+      "reason": "What it takes to understand enough on both sides of a gap."
+    },
+    {
+      "post": "this-feels-wrong",
+      "reason": "Make a cross-functional concern concrete enough to discuss."
+    }
+  ],
   "what-happens-when-you-tell-a-coding-agent-to-do-less": [
     {
       "post": "when-should-you-trust-a-coding-agents-work-report",
