@@ -40,8 +40,8 @@ function updateApproval() {
   if (split) reasons.push('Five PRs still implement one approval.');
   if (service) reasons.push('The internal service still reads the same permissions.');
   if (balance) reasons.push('Fetching and displaying the balance adds one read and one exit.');
-  if (rule === 'new') reasons.push('The new rule changes when the product may write the decision. That revises one movement without adding another.');
-  if (rule === 'fix') reasons.push('The fix restores the existing rule. It adds no new requirement.');
+  if (rule === 'new') reasons.push('Yesterday the policy allowed self-approval. Today the product must reject it before saving the decision. That revises one write. Both identities are already available.');
+  if (rule === 'fix') reasons.push('The policy always required a second approver. The same code now fixes a defect, so the requirement count stays unchanged.');
   get('why').textContent = reasons.join(' ') || 'The decision counts twice because the product receives it and then stores it.';
 }
 get('options').addEventListener('change', updateApproval);

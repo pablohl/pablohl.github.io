@@ -10,7 +10,7 @@
 	<meta itemprop="name" content="Is AI Changing What We Measure in Software Engineering?">
 	<meta itemprop="description" content="Three interactive examples explore how coding agents affect pull request counts, what customers can do and how much time the whole team spends.">
 	<meta itemprop="datePublished" content="2026-12-21T00:00:00-05:00">
-	<meta itemprop="dateModified" content="2026-12-21T00:00:00-05:00">
+	<meta itemprop="dateModified" content="2026-12-23T00:00:00-05:00">
 	<meta property="og:title" content="Is AI Changing What We Measure in Software Engineering?">
 	<meta property="og:description" content="Three interactive examples explore how coding agents affect pull request counts, what customers can do and how much time the whole team spends.">
 	<meta property="og:type" content="article">
@@ -60,13 +60,13 @@
 </header>
 <section class="section"><div class="reading">
 <h2>What does a pull request measure?</h2>
-<p>Two lines on <a href="https://x.com/jmwind/status/2133007274528379291">a chart from Shopify’s engineering team</a> move in directions I’d love to see together. Engineers merged more pull requests each week, and the team recorded fewer serious incidents per 10,000 merged pull requests.</p>
+<p>Two lines on <a href="https://x.com/jmwind/status/2133007274528379291">a chart from Shopify’s engineering team</a> move in directions I’d love to see together. Engineers merged more pull requests each week, and the rate of serious incidents per pull request fell.</p>
 <p>It’s tempting to look at those two lines and conclude that the team is delivering more software while making it safer. I wondered how much we could change both lines just by dividing up the same work differently.</p>
 </div></section>
 <section class="section" id="split"><div class="reading">
 <h2>One change, how many pull requests?</h2>
 <p>Suppose we’re adding a requirement that a second person approve a payment before money leaves the account. We could implement the whole change in a single pull request (PR). Or we could ask a coding agent to prepare five separate PRs, one each for the database, permission checks, approval screen, notifications and audit history.</p>
-<p>Either way, the customer gets the same safeguard. Now imagine we deliver the same 100 changes in a month. What would the graph look like if we went from one PR per change to five and had exactly the same number of incidents?</p>
+<p>Now suppose the team delivers 100 changes in a month, including that payment safeguard. Imagine doing the month’s work twice. The first time, we merge one PR per change. The second time, we split each change into five PRs. Customers get exactly the same functionality either way.</p>
 </div>
 <figure class="lab">
 <figcaption><strong>Can both lines improve with the same work?</strong><br>Keep incidents at two and vary the PRs per change. Both months include the same 100 changes.</figcaption>
@@ -102,30 +102,50 @@
 <details><summary>How the rate works</summary>Divide incidents by merged PRs and multiply by 10,000. With five PRs per change, 2 ÷ 500 × 10,000 gives 40. This scales the rate for comparison even though the team merged only 500 PRs.</details>
 </figure>
 <div class="reading">
-<p>Try five PRs per change and four incidents. The incident count doubles, yet the rate per PR falls by 60%.</p>
-<p>At Shopify, <a href="https://news.sulat.com/2026/12/17/shopify-pr-incidents/">JP Caparas estimated from the chart</a> that serious incidents also fell in absolute terms. I find that encouraging.</p>
+<p>With five PRs per change, try raising the incident count from two to four. The team has twice as many incidents to investigate. But we’re dividing those four incidents by 500 PRs instead of 100. The graph still shows a 60% drop in the incident rate per PR.</p>
+<p>Could that explain Shopify’s results? <a href="https://news.sulat.com/2026/12/17/shopify-pr-incidents/">JP Caparas took a close look at the original chart</a>. He read the values against their respective axes and used the PR volumes and incident rates to estimate how many serious incidents Shopify recorded. His analysis suggests that the absolute number fell too. I find that particularly encouraging.</p>
+<p>I kept coming back to the other part of the graph. How much more software did those extra PRs deliver?</p>
 </div></section>
 <section class="section"><div class="reading">
-<h2>What would greater productivity look like?</h2>
-<p>Both lines can move in the direction we want just because we split up the work. Now imagine both lines stay flat, but the team delivers the same safeguard with half the engineering hours and the same quality. The graph would miss that gain entirely.</p>
-<p>I’d look for either of two improvements. Can the team deliver comparable work in fewer hours, or more work in the same hours, while maintaining quality? Either way, we need to agree on what counts as comparable work.</p>
+<h2>What can we infer from these metrics?</h2>
+<p>I’d track both measures. What I’d be willing to conclude depends on the question.</p>
+<table class="evidence">
+<thead><tr><th scope="col">What we observed</th><th scope="col">What we still need to find out</th></tr></thead>
+<tbody>
+<tr><th scope="row">More merged PRs</th><td>Did customers get more functionality?</td></tr>
+<tr><th scope="row">Fewer incidents per PR</th><td>Did changes of comparable risk become safer?</td></tr>
+<tr><th scope="row">Fewer serious incidents</th><td>How many customers did they affect, and for how long?</td></tr>
+<tr><th scope="row">Faster implementation</th><td>Did the whole team save time after review and corrections?</td></tr>
+</tbody></table>
+<p>Imagine we deliver the same safeguard in half the engineering hours, with the same quality. Neither PR volume nor incident rates need to change. We could miss a substantial productivity gain.</p>
+<p>So I’d look for either of two improvements. Can we deliver comparable work with fewer resources? Can we deliver more with the same resources while maintaining quality?</p>
 </div></section>
 <section class="section"><div class="reading">
 <h2 id="my-approach">What did those extra PRs deliver?</h2>
 <p id="capabilities">I’d start with what customers can do. Is payment approval one feature? Or is it two, since an employee submits a payment and a colleague approves it? If I count one way this month and another way next month, I’ve recreated the PR problem in my own spreadsheet.</p>
 <p>One idea I’d borrow from <a href="https://cosmic-sizing.org/">COSMIC</a>, a method for measuring functional size, is to follow the information the software handles for one person’s goal.</p>
-<p>Take the reviewer’s decision. The product receives it, reads the payment and the reviewer’s permissions, saves the decision and returns a confirmation. That’s five data movements. Reading the payment and reading permissions count separately because they involve different information.</p>
-<p>There are two counts worth keeping. How many movements does the approval process require today? How many did the team add or revise this month? A new rule can change when the product saves a decision without adding a single movement.</p>
+<p>For the reviewer, the goal is to approve a payment. In this simplified example, each distinct group of information the product receives, reads, stores or returns counts once in each direction.</p>
+</div>
+<figure class="payment-map">
+<figcaption>Five data movements for one approval</figcaption>
+<div class="flow-step"><b>1 · Entry</b>Reviewer submits a decision</div>
+<div class="flow-reads"><div class="flow-step"><b>2 · Read</b>Load the payment</div><div class="flow-step"><b>3 · Read</b>Check the reviewer’s permissions</div></div>
+<div class="flow-step"><b>4 · Write</b>Save the decision</div>
+<div class="flow-step"><b>5 · Exit</b>Send confirmation to the reviewer</div>
+</figure>
+<div class="reading">
+<p>The payment and the permissions are separate records, so we count two reads. Splitting the code across services should leave that count alone. Showing the reviewer their available balance might change it.</p>
+<p>That gives us two questions. How many movements does the process require today? How many did the team add or revise this month?</p>
 </div>
 <figure class="lab approval" id="approval">
-<figcaption><strong>Which changes would you count?</strong><br>Start with an earlier version that allows self-approval. One PR, five data movements.</figcaption>
+<figcaption><strong>Which changes would you count?</strong><br>Can we measure a change in functionality even when the team reorganizes the code?</figcaption>
 <div id="options" hidden>
-<p>Split the work into five PRs. Then add the account balance. Which count changes each time?</p>
+<p>Start with a version that lets people approve their own payments. Split the work into five PRs, then add the account balance. Watch which totals change.</p>
 <label><input type="checkbox" id="splitWork">Split the work across five PRs</label>
 <label><input type="checkbox" id="service">Move permissions to an internal service</label>
 <label><input type="checkbox" id="balance">Show the available account balance with the confirmation</label>
-<label for="rule">Who can approve a payment?</label>
-<select id="rule"><option value="none">Allow self-approval</option><option value="new">Add a rule against self-approval</option><option value="fix">Fix a broken self-approval check</option></select>
+<label for="rule">Why block self-approval? Compare a new rule with a bug fix.</label>
+<select id="rule"><option value="none">Keep the original behavior</option><option value="new">Add a rule against self-approval</option><option value="fix">Fix a broken self-approval check</option></select>
 </div>
 <div class="tally" aria-live="polite"><span>Merged PRs<strong id="work">1</strong></span><span>Total data movements<strong id="score">5</strong></span><span>Added or revised<strong id="changed">0</strong></span></div>
 <div class="movement-list">
@@ -138,9 +158,7 @@
 <small>Illustrative, COSMIC-inspired estimate. For each goal, count each group of data once per direction across the whole product.</small>
 </figure>
 <div class="reading">
-<p>Try both ways of blocking self-approval. The code could be identical. The difference is in what you promised customers yesterday.</p>
-<p>If the policy changes today, the team revises one movement. The application must now reject the submitter’s approval before saving it. If the policy always required a second person, the team is fixing a bug. In both cases, assume the application already knows both identities.</p>
-<p>Showing the balance adds two movements. Fixing a defect that lets someone approve their own payment adds none. Which change would you rather have your team deliver?</p>
+<p>Displaying the balance adds two data movements. Fixing a defect that lets someone approve their own payment adds none. I know which of those changes I’d prioritize.</p>
 </div></section>
 <section class="section" id="effort"><div class="reading">
 <h2>Where did the time go?</h2>
@@ -179,24 +197,27 @@
 <p>Ask the reviewer how they checked the five pieces together. They can see that the screen hides the approval button from the person who submitted the payment. Checking that the API rejects the same request takes additional work.</p>
 </div></section>
 <section class="section" id="decisions"><div class="reading">
-<h2>Has the engineering team become more productive?</h2>
-<p>To see whether the time savings hold across the team, you might compare three months before adopting agents with three months afterward. Choose a period long enough to cover several releases and enough similar requests to make a fair comparison.</p>
-<p>I’d sample the original requests. If you sample PRs, a change split into five pieces gets five chances to turn up. Compare fixes with fixes and new capabilities with new capabilities. Check whether unfinished work piled up or a major release changed the mix.</p>
-<p>Use the date customers gained access. If the team merged a rule in March and enabled it in May, customers waited two months. Keep that wait separate from the hours people worked.</p>
-<aside>
-<h3>Four questions for your next review</h3>
-<p><strong>Did labor productivity improve?</strong> Look for more comparable work per team hour, including review and corrections. Check quality over the same follow-up period for each release. For payments, compare incorrect approvals per payment attempt.</p>
-<p><strong>Did we save money?</strong> Compare labor and tooling costs for equivalent work. Agent fees can outweigh the hours saved.</p>
-<p><strong>Did customers benefit?</strong> Check who used the safeguard and whether fewer customers experienced unauthorized payments.</p>
-<p><strong>How much credit does AI deserve?</strong> What else changed in the team, the work or the tools during those months?</p>
-</aside>
+<h2>What would I look for in my own team?</h2>
+<p>Suppose these were the results for a team of five over two quarters. Before reading further, what would you tell the team about its productivity?</p>
+<table class="evidence quarters">
+<caption>Illustrative results for two equal periods</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Before AI</th><th scope="col">With AI</th></tr></thead>
+<tbody>
+<tr><th scope="row">Engineers</th><td>5</td><td>5</td></tr>
+<tr><th scope="row">Merged PRs</th><td>100</td><td>500</td></tr>
+<tr><th scope="row">Data movements added</th><td>100</td><td>130</td></tr>
+<tr><th scope="row">Existing movements revised</th><td>40</td><td>110</td></tr>
+<tr><th scope="row">Serious incidents</th><td>4</td><td>2</td></tr>
+</tbody>
+</table>
+<p>We merged five times as many PRs. We added 30% more data movements. The number that makes me curious is 110. What changed so often in workflows our customers already used?</p>
+<p>I’d pick a few of those revisions and read the original requests. Did customers need different approval limits for different accounts? Did we change the same rule three times because we misunderstood it? I’d check fixes separately. Restoring a rule we already promised doesn’t count as a revised requirement.</p>
+<p>Five engineers can also work very different hours across two quarters. I’d compare the total time they spent delivering similar requests, including review and rework. If they consistently delivered comparable safeguards in fewer hours and unauthorized payments didn’t increase at similar transaction volumes, I’d have evidence of a productivity gain. To know whether we saved money, I’d also need the cost of the agents.</p>
 </div></section>
 <section class="section" id="attribution"><div class="reading">
-<h2>How much of the improvement came from AI?</h2>
-<p>Suppose the team automated permission tests the week it adopted coding agents. Reviews got faster. Comparing the two periods won’t tell you how much time each change saved. And if the team took on more complex rules, the agents could have helped even as delivery times rose.</p>
-<p>Where possible, group upcoming requests by type and difficulty. Within each group, randomly assign requests to developers working with or without agent assistance during the same period. Use the same review standards and compare total team hours and defects, including rework.</p>
-<p>Otherwise, say what you observed and what else changed. “We delivered comparable approval rules with fewer team hours after adopting agents” is useful even if you can’t say how many hours the agents saved.</p>
-<p>If we had merged those five PRs into one, what evidence of improvement would remain?</p>
+<h2>Is AI making us more productive?</h2>
+<p>Even if the team saved time, how much credit should AI get? If we automated permission tests the same week we adopted coding agents, the two quarters alone can’t tell us which change made reviews faster.</p>
+<p>I’d be happy to see a graph like Shopify’s for my own team. I’d still ask what those extra PRs delivered, how much work they took and whether customers were better off.</p>
 <p>AI may be making us more productive while making some of our traditional productivity metrics less comparable.</p>
 </div></section>
 			<!-- related-reading:start -->

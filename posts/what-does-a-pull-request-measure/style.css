@@ -80,3 +80,19 @@
  .measure-menu{display:none}
  .measure-layout .post-nav{grid-column:2}
 }
+.pr .payment-map,.pr .evidence{width:100%;max-width:42rem;margin:1.8rem auto;font:1rem/1.45 var(--font-sans);color:#263f30}
+.pr .payment-map{text-align:center}
+.pr .payment-map figcaption,.pr .evidence caption{color:inherit;font:600 1.05rem/1.4 var(--font-sans);padding:0 0 1rem}
+.pr .flow-step{background:#e7eee3;padding:.6rem;border-radius:.4rem;max-width:21rem;margin:auto}
+.pr .flow-step b{display:block;color:#215e3e;font-size:.88rem}
+.pr .flow-reads{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.pr .flow-reads .flow-step{margin:0;display:grid;align-content:center;background:#eee6d6}
+.pr .payment-map>div+div{position:relative;margin-top:1.7rem}
+.pr .payment-map>div+div:before{content:"↓";position:absolute;top:-1.7rem;left:0;width:100%;line-height:1.7rem;color:#47674d}
+.pr .evidence{border-collapse:collapse;background:transparent}
+.pr .evidence :is(th,td){text-align:left;vertical-align:top;padding:.75rem .55rem;background:transparent;color:inherit;border:0;border-bottom:1px solid #bac8b6;overflow-wrap:anywhere}
+.pr .evidence thead th{background:#e7eee3}
+.pr .evidence tbody th{font-weight:500;width:40%}
+.pr .quarters tbody th{width:53%}
+.pr .quarters :is(th,td):not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.pr .evidence,.pr .payment-map{font-size:.93rem}.pr .evidence :is(th,td){padding:.6rem .35rem}}
