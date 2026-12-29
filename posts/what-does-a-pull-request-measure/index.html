@@ -10,7 +10,7 @@
 	<meta itemprop="name" content="Is AI Changing What We Measure in Software Engineering?">
 	<meta itemprop="description" content="Three interactive examples explore how coding agents affect pull request counts, what customers can do and how much time the whole team spends.">
 	<meta itemprop="datePublished" content="2026-12-21T00:00:00-05:00">
-	<meta itemprop="dateModified" content="2026-12-23T00:00:00-05:00">
+	<meta itemprop="dateModified" content="2026-12-29T00:00:00-05:00">
 	<meta property="og:title" content="Is AI Changing What We Measure in Software Engineering?">
 	<meta property="og:description" content="Three interactive examples explore how coding agents affect pull request counts, what customers can do and how much time the whole team spends.">
 	<meta property="og:type" content="article">
@@ -65,8 +65,8 @@
 </div></section>
 <section class="section" id="split"><div class="reading">
 <h2>One change, how many pull requests?</h2>
-<p>Suppose we’re adding a requirement that a second person approve a payment before money leaves the account. We could implement the whole change in a single pull request (PR). Or we could ask a coding agent to prepare five separate PRs, one each for the database, permission checks, approval screen, notifications and audit history.</p>
-<p>Now suppose the team delivers 100 changes in a month, including that payment safeguard. Imagine doing the month’s work twice. The first time, we merge one PR per change. The second time, we split each change into five PRs. Customers get exactly the same functionality either way.</p>
+<p>Suppose we want to require a second person to approve a payment before money leaves an account. We could implement the whole change in a single pull request (PR). Or we could ask a coding agent to prepare five separate PRs, one each for the database, permission checks, approval screen, notifications and audit history.</p>
+<p>Now consider a team that delivers 100 changes in a month, including this payment approval feature. At one PR per change, the team merges 100 PRs. At five per change, it merges 500. Customers receive exactly the same functionality either way.</p>
 </div>
 <figure class="lab">
 <figcaption><strong>Can both lines improve with the same work?</strong><br>Keep incidents at two and vary the PRs per change. Both months include the same 100 changes.</figcaption>
@@ -121,8 +121,9 @@
 <p>So I’d look for either of two improvements. Can we deliver comparable work with fewer resources? Can we deliver more with the same resources while maintaining quality?</p>
 </div></section>
 <section class="section"><div class="reading">
-<h2 id="my-approach">What did those extra PRs deliver?</h2>
-<p id="capabilities">I’d start with what customers can do. Is payment approval one feature? Or is it two, since an employee submits a payment and a colleague approves it? If I count one way this month and another way next month, I’ve recreated the PR problem in my own spreadsheet.</p>
+<h2 id="my-approach">What did we deliver?</h2>
+<p id="capabilities">I’d like a measure that stays the same when we split a change into five PRs. One possibility is to count the features we deliver.</p>
+<p>But how many features did we deliver in our example? We could count payment approval as one feature, or count submitting and approving a payment separately. If I count one way this month and another way next month, I’ve recreated the PR problem in my own spreadsheet.</p>
 <p>One idea I’d borrow from <a href="https://cosmic-sizing.org/">COSMIC</a>, a method for measuring functional size, is to follow the information the software handles for one person’s goal.</p>
 <p>For the reviewer, the goal is to approve a payment. In this simplified example, each distinct group of information the product receives, reads, stores or returns counts once in each direction.</p>
 </div>
@@ -134,20 +135,17 @@
 <div class="flow-step"><b>5 · Exit</b>Send confirmation to the reviewer</div>
 </figure>
 <div class="reading">
-<p>The payment and the permissions are separate records, so we count two reads. Splitting the code across services should leave that count alone. Showing the reviewer their available balance might change it.</p>
-<p>That gives us two questions. How many movements does the process require today? How many did the team add or revise this month?</p>
+<p>Moving the permission check into a separate service still leaves us with two reads. But if the reviewer wants to see the available balance, the product has to fetch another piece of information and display it.</p>
 </div>
 <figure class="lab approval" id="approval">
-<figcaption><strong>Which changes would you count?</strong><br>Can we measure a change in functionality even when the team reorganizes the code?</figcaption>
+<figcaption><strong>When does the functionality change?</strong><br>See which counts change when you reorganize the code and when you give the reviewer new information.</figcaption>
 <div id="options" hidden>
-<p>Start with a version that lets people approve their own payments. Split the work into five PRs, then add the account balance. Watch which totals change.</p>
+<p>Start with one PR and five data movements. Try each change separately, then combine them.</p>
 <label><input type="checkbox" id="splitWork">Split the work across five PRs</label>
-<label><input type="checkbox" id="service">Move permissions to an internal service</label>
+<label><input type="checkbox" id="service">Move the permission check to an internal service</label>
 <label><input type="checkbox" id="balance">Show the available account balance with the confirmation</label>
-<label for="rule">Why block self-approval? Compare a new rule with a bug fix.</label>
-<select id="rule"><option value="none">Keep the original behavior</option><option value="new">Add a rule against self-approval</option><option value="fix">Fix a broken self-approval check</option></select>
 </div>
-<div class="tally" aria-live="polite"><span>Merged PRs<strong id="work">1</strong></span><span>Total data movements<strong id="score">5</strong></span><span>Added or revised<strong id="changed">0</strong></span></div>
+<div class="tally" aria-live="polite"><span>Merged PRs<strong id="work">1</strong></span><span>Total data movements<strong id="score">5</strong></span></div>
 <div class="movement-list">
 <div><b>Entry</b><span>Reviewer’s decision</span><strong>1</strong></div>
 <div><b>Read</b><span>Payment<br>Reviewer’s permissions<span class="extra" hidden>Account balance</span></span><strong id="reads">2</strong></div>
@@ -158,11 +156,14 @@
 <small>Illustrative, COSMIC-inspired estimate. For each goal, count each group of data once per direction across the whole product.</small>
 </figure>
 <div class="reading">
-<p>Displaying the balance adds two data movements. Fixing a defect that lets someone approve their own payment adds none. I know which of those changes I’d prioritize.</p>
+<p>We can now tell two five-PR changes apart. One moves the permission check into a service. The other lets the reviewer see the balance. Only the second gives the reviewer new information.</p>
+<p>Now suppose an employee can approve their own payment and we change the code to prevent it. Did we add a new rule or fix a bug?</p>
+<p>If the customer previously allowed self-approval and now requires a second person, we’ve changed the requirement. If the customer always required a second person, we’ve fixed a defect. The code change could be identical. The difference is in what we promised the customer.</p>
+<p>Fixing that defect might add no data movements at all. I’d still prioritize it over displaying the account balance.</p>
 </div></section>
 <section class="section" id="effort"><div class="reading">
-<h2>Where did the time go?</h2>
-<p>Two approval rules can use the same data even if one has a dozen exceptions for joint accounts. The movement count tells us little about the effort involved.</p>
+<h2>How much effort did it take?</h2>
+<p>Once we agree on what the team delivered, we can ask how much work it took. A coding agent might save one person hours of implementation while giving someone else more to review.</p>
 <p>Suppose a coding agent helps a developer implement our original safeguard in five hours instead of twelve. How many of those seven hours did the team save?</p>
 </div>
 <figure class="lab effort">
@@ -193,31 +194,35 @@
 <noscript>With 8 hours of review and 3 of corrections, the team uses 16 hours. With 9 and 5, it uses 19.</noscript>
 </figure>
 <div class="reading">
-<p>All three scenarios produce the same PR graph and the same 58% drop in implementation time. The difference shows up in someone else’s work.</p>
-<p>Ask the reviewer how they checked the five pieces together. They can see that the screen hides the approval button from the person who submitted the payment. Checking that the API rejects the same request takes additional work.</p>
+<p>In all three scenarios, implementation time falls by 58%. The team delivers the same safeguard in five PRs. Once we include review and corrections, the team saves six hours, breaks even or spends three hours more.</p>
 </div></section>
 <section class="section" id="decisions"><div class="reading">
-<h2>What would I look for in my own team?</h2>
-<p>Suppose these were the results for a team of five over two quarters. Before reading further, what would you tell the team about its productivity?</p>
+<h2>Did our productivity improve?</h2>
+<p>Here’s how I’d take that comparison from one change to a quarter’s worth of work. I’d start with the original requests for changes to payment approvals. That way, a request counts once whether it took one PR or five.</p>
+<p>I’d use the data movements to check what each request involved, then compare the approval rules, exceptions and tests. Two rules can use the same information and still differ in complexity. I’d group requests to fix existing defects separately. For each new feature, I’d include the hours spent correcting problems the team introduced while building it.</p>
+<p>The table includes only comparable payment approval changes and the hours the team spent implementing, reviewing and correcting them. Assume the same quality checks and follow-up period, with no increase in incorrect approvals per payment attempt.</p>
 <table class="evidence quarters">
-<caption>Illustrative results for two equal periods</caption>
+<caption>Illustrative results for payment approvals over two quarters</caption>
 <thead><tr><th scope="col">Measure</th><th scope="col">Before AI</th><th scope="col">With AI</th></tr></thead>
 <tbody>
-<tr><th scope="row">Engineers</th><td>5</td><td>5</td></tr>
 <tr><th scope="row">Merged PRs</th><td>100</td><td>500</td></tr>
-<tr><th scope="row">Data movements added</th><td>100</td><td>130</td></tr>
-<tr><th scope="row">Existing movements revised</th><td>40</td><td>110</td></tr>
-<tr><th scope="row">Serious incidents</th><td>4</td><td>2</td></tr>
+<tr><th scope="row">Comparable changes delivered</th><td>20</td><td>30</td></tr>
+<tr><th scope="row">Engineering hours spent on these changes</th><td>320</td><td>360</td></tr>
+<tr><th scope="row">Hours per change</th><td>16</td><td>12</td></tr>
+<tr><th scope="row">Changes per 48 team hours</th><td>3</td><td>4</td></tr>
 </tbody>
 </table>
-<p>We merged five times as many PRs. We added 30% more data movements. The number that makes me curious is 110. What changed so often in workflows our customers already used?</p>
-<p>I’d pick a few of those revisions and read the original requests. Did customers need different approval limits for different accounts? Did we change the same rule three times because we misunderstood it? I’d check fixes separately. Restoring a rule we already promised doesn’t count as a revised requirement.</p>
-<p>Five engineers can also work very different hours across two quarters. I’d compare the total time they spent delivering similar requests, including review and rework. If they consistently delivered comparable safeguards in fewer hours and unauthorized payments didn’t increase at similar transaction volumes, I’d have evidence of a productivity gain. To know whether we saved money, I’d also need the cost of the agents.</p>
+<p>The team merged five times as many PRs. It delivered 50% more approval changes using 12.5% more engineering hours, including implementation, review and corrections.</p>
+<p>How much did productivity improve? Divide the changes delivered by the hours the team spent on them. In the first quarter, that’s 20 ÷ 320. In the second, it’s 30 ÷ 360.</p>
+<p>I find it easier to picture those rates over 48 team hours. At the old pace, the team delivered three changes. At the new pace, it delivered four. That’s <strong>33% more comparable work per engineering hour</strong>.</p>
+<p>Looking at the same result from the other direction, each change took 12 hours instead of 16. That’s 25% fewer hours per change. Both percentages describe the same improvement.</p>
 </div></section>
 <section class="section" id="attribution"><div class="reading">
 <h2>Is AI making us more productive?</h2>
-<p>Even if the team saved time, how much credit should AI get? If we automated permission tests the same week we adopted coding agents, the two quarters alone can’t tell us which change made reviews faster.</p>
-<p>I’d be happy to see a graph like Shopify’s for my own team. I’d still ask what those extra PRs delivered, how much work they took and whether customers were better off.</p>
+<p>I’d be comfortable saying that the team became more productive at delivering payment approval changes. To tell whether we also saved money, I’d compare labor and agent costs across both quarters.</p>
+<p>How much credit does AI deserve? If we also automated permission tests that quarter, the comparison alone can’t tell us how much time each improvement saved.</p>
+<p>To estimate AI’s contribution, I’d compare similar changes completed with and without coding agents during the same period, using the same quality requirements. Where possible, I’d randomly assign which requests get agent assistance.</p>
+<p>Whether we implemented each change in one PR or five, the result would be the same. The team could deliver four comparable changes in the time it used to take to deliver three.</p>
 <p>AI may be making us more productive while making some of our traditional productivity metrics less comparable.</p>
 </div></section>
 			<!-- related-reading:start -->

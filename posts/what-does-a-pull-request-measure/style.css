@@ -44,8 +44,7 @@
 .pr .approval small{display:block;font-size:.9em}
 @media(max-width:430px){.pr .tally{padding:.7rem}.pr .tally strong{font-size:1.05rem}.pr .movement-list>div{gap:.35rem}}
 .pr .movement-list,.pr .tally{overflow-wrap:anywhere}
-.pr #rule{width:100%;padding:.6rem;font:inherit;color:inherit;background:#fffdf6;border:1px solid #657b69}
-.pr .approval .tally{grid-template-columns:repeat(3,minmax(0,1fr));font-size:.9rem}
+.pr .approval .tally{font-size:.9rem}
 .pr .approval .tally span{display:flex;flex-direction:column;justify-content:space-between}
 @media(max-width:500px){.pr .approval .tally{grid-template-columns:1fr}.pr .approval .tally span{flex-direction:row}}
 .pr .effort{--build:#28624d;--review:#38698e;--fix:#aa5427}
