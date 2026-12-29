@@ -135,19 +135,16 @@
 </figure>
 <div class="reading">
 <p>Moving the permission check into a separate service still leaves us with two reads. But if the reviewer wants to see the available balance, the product has to fetch another piece of information and display it.</p>
-<p>We can use that distinction to answer two questions. How many data movements does the approval process require today? How many did we add or revise to get here?</p>
 </div>
 <figure class="lab approval" id="approval">
 <figcaption><strong>When does the functionality change?</strong><br>See which counts change when you reorganize the code and when you give the reviewer new information.</figcaption>
 <div id="options" hidden>
-<p>Start with a version that lets people approve their own payments. Split the work into five PRs, then add the account balance. Watch which totals change.</p>
+<p>Start with one PR and five data movements. Try each change separately, then combine them.</p>
 <label><input type="checkbox" id="splitWork">Split the work across five PRs</label>
-<label><input type="checkbox" id="service">Move permissions to an internal service</label>
+<label><input type="checkbox" id="service">Move the permission check to an internal service</label>
 <label><input type="checkbox" id="balance">Show the available account balance with the confirmation</label>
-<label for="rule">Why block self-approval? Compare a new rule with a bug fix.</label>
-<select id="rule"><option value="none">Keep the original behavior</option><option value="new">Add a rule against self-approval</option><option value="fix">Fix a broken self-approval check</option></select>
 </div>
-<div class="tally" aria-live="polite"><span>Merged PRs<strong id="work">1</strong></span><span>Total data movements<strong id="score">5</strong></span><span>Added or revised<strong id="changed">0</strong></span></div>
+<div class="tally" aria-live="polite"><span>Merged PRs<strong id="work">1</strong></span><span>Total data movements<strong id="score">5</strong></span><span>Movements added<strong id="changed">0</strong></span></div>
 <div class="movement-list">
 <div><b>Entry</b><span>Reviewer’s decision</span><strong>1</strong></div>
 <div><b>Read</b><span>Payment<br>Reviewer’s permissions<span class="extra" hidden>Account balance</span></span><strong id="reads">2</strong></div>
@@ -159,7 +156,9 @@
 </figure>
 <div class="reading">
 <p>We can now tell two five-PR changes apart. One moves the permission check into a service. The other lets the reviewer see the balance. Only the second gives the reviewer new information.</p>
-<p>Of course, displaying the balance adds two data movements while fixing a defect that lets someone approve their own payment adds none. I know which change I’d prioritize.</p>
+<p>Now suppose an employee can approve their own payment and we change the code to prevent it. Did we add a new rule or fix a bug?</p>
+<p>If the customer previously allowed self-approval and now requires a second person, we’ve changed the requirement. If the customer always required a second person, we’ve fixed a defect. The code change could be identical. The difference is in what we promised the customer.</p>
+<p>Fixing that defect might add no data movements at all. I’d still prioritize it over displaying the account balance.</p>
 </div></section>
 <section class="section" id="effort"><div class="reading">
 <h2>How much effort did it take?</h2>

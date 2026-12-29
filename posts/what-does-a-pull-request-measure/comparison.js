@@ -27,21 +27,18 @@ document.querySelector('.comparison').hidden = false;
 
 function updateApproval() {
   const balance = get('balance').checked;
-  const rule = get('rule').value;
   const split = get('splitWork').checked;
   const service = get('service').checked;
   get('work').textContent = split ? 5 : 1;
   get('reads').textContent = balance ? 3 : 2;
   get('exits').textContent = balance ? 2 : 1;
   get('score').textContent = balance ? 7 : 5;
-  get('changed').textContent = (balance ? 2 : 0) + (rule === 'new' ? 1 : 0);
+  get('changed').textContent = balance ? 2 : 0;
   document.querySelectorAll('#approval .extra').forEach(item => item.hidden = !balance);
   const reasons = [];
   if (split) reasons.push('Five PRs still implement one approval.');
   if (service) reasons.push('The internal service still reads the same permissions.');
   if (balance) reasons.push('Fetching and displaying the balance adds one read and one exit.');
-  if (rule === 'new') reasons.push('Yesterday the policy allowed self-approval. Today the product must reject it before saving the decision. That revises one write. Both identities are already available.');
-  if (rule === 'fix') reasons.push('The policy always required a second approver. The same code now fixes a defect, so the requirement count stays unchanged.');
   get('why').textContent = reasons.join(' ') || 'The decision counts twice because the product receives it and then stores it.';
 }
 get('options').addEventListener('change', updateApproval);
