@@ -65,8 +65,8 @@
 </div></section>
 <section class="section" id="split"><div class="reading">
 <h2>One change, how many pull requests?</h2>
-<p>Suppose we’re adding a requirement that a second person approve a payment before money leaves the account. We could implement the whole change in a single pull request (PR). Or we could ask a coding agent to prepare five separate PRs, one each for the database, permission checks, approval screen, notifications and audit history.</p>
-<p>Suppose the team delivers 100 changes in a month, including the payment approval feature. At one PR per change, the team merges 100 PRs. At five per change, it merges 500. Customers receive exactly the same functionality either way.</p>
+<p>Suppose we want to require a second person to approve a payment before money leaves an account. We could implement the whole change in a single pull request (PR). Or we could ask a coding agent to prepare five separate PRs, one each for the database, permission checks, approval screen, notifications and audit history.</p>
+<p>Now consider a team that delivers 100 changes in a month, including this payment approval feature. At one PR per change, the team merges 100 PRs. At five per change, it merges 500. Customers receive exactly the same functionality either way.</p>
 </div>
 <figure class="lab">
 <figcaption><strong>Can both lines improve with the same work?</strong><br>Keep incidents at two and vary the PRs per change. Both months include the same 100 changes.</figcaption>
@@ -122,7 +122,8 @@
 </div></section>
 <section class="section"><div class="reading">
 <h2 id="my-approach">What did we deliver?</h2>
-<p id="capabilities">I’d like a measure that stays the same when we split a change into five PRs. What if we counted the features customers can use? Is payment approval one feature? Or is it two, since an employee submits a payment and a colleague approves it? If I count one way this month and another way next month, I’ve recreated the PR problem in my own spreadsheet.</p>
+<p id="capabilities">I’d like a measure that stays the same when we split a change into five PRs. One possibility is to count the features we deliver.</p>
+<p>But how many features did we deliver in our example? We could count payment approval as one feature, or count submitting and approving a payment separately. If I count one way this month and another way next month, I’ve recreated the PR problem in my own spreadsheet.</p>
 <p>One idea I’d borrow from <a href="https://cosmic-sizing.org/">COSMIC</a>, a method for measuring functional size, is to follow the information the software handles for one person’s goal.</p>
 <p>For the reviewer, the goal is to approve a payment. In this simplified example, each distinct group of information the product receives, reads, stores or returns counts once in each direction.</p>
 </div>
@@ -144,7 +145,7 @@
 <label><input type="checkbox" id="service">Move the permission check to an internal service</label>
 <label><input type="checkbox" id="balance">Show the available account balance with the confirmation</label>
 </div>
-<div class="tally" aria-live="polite"><span>Merged PRs<strong id="work">1</strong></span><span>Total data movements<strong id="score">5</strong></span><span>Movements added<strong id="changed">0</strong></span></div>
+<div class="tally" aria-live="polite"><span>Merged PRs<strong id="work">1</strong></span><span>Total data movements<strong id="score">5</strong></span></div>
 <div class="movement-list">
 <div><b>Entry</b><span>Reviewer’s decision</span><strong>1</strong></div>
 <div><b>Read</b><span>Payment<br>Reviewer’s permissions<span class="extra" hidden>Account balance</span></span><strong id="reads">2</strong></div>
@@ -198,15 +199,15 @@
 <section class="section" id="decisions"><div class="reading">
 <h2>Did our productivity improve?</h2>
 <p>Here’s how I’d take that comparison from one change to a quarter’s worth of work. I’d start with the original requests for changes to payment approvals. That way, a request counts once whether it took one PR or five.</p>
-<p>I’d use the data movements to check what each request involved, then compare the approval rules, exceptions and tests. Two rules can use the same information and still differ in complexity. I’d keep defect fixes separate and include the time spent correcting each change.</p>
-<p>Suppose the team delivered a similar mix of approval changes in both quarters. Assume the same quality checks and follow-up period, with no increase in incorrect approvals per payment attempt.</p>
+<p>I’d use the data movements to check what each request involved, then compare the approval rules, exceptions and tests. Two rules can use the same information and still differ in complexity. I’d group requests to fix existing defects separately. For each new feature, I’d include the hours spent correcting problems the team introduced while building it.</p>
+<p>The table includes only comparable payment approval changes and the hours the team spent implementing, reviewing and correcting them. Assume the same quality checks and follow-up period, with no increase in incorrect approvals per payment attempt.</p>
 <table class="evidence quarters">
 <caption>Illustrative results for payment approvals over two quarters</caption>
 <thead><tr><th scope="col">Measure</th><th scope="col">Before AI</th><th scope="col">With AI</th></tr></thead>
 <tbody>
 <tr><th scope="row">Merged PRs</th><td>100</td><td>500</td></tr>
 <tr><th scope="row">Comparable changes delivered</th><td>20</td><td>30</td></tr>
-<tr><th scope="row">Total team hours</th><td>320</td><td>360</td></tr>
+<tr><th scope="row">Engineering hours spent on these changes</th><td>320</td><td>360</td></tr>
 <tr><th scope="row">Hours per change</th><td>16</td><td>12</td></tr>
 <tr><th scope="row">Changes per 48 team hours</th><td>3</td><td>4</td></tr>
 </tbody>
@@ -218,9 +219,10 @@
 </div></section>
 <section class="section" id="attribution"><div class="reading">
 <h2>Is AI making us more productive?</h2>
-<p>I’d be comfortable saying that the team became more productive at delivering payment approval changes. I’d need to know what we spent on agents to say whether we saved money.</p>
+<p>I’d be comfortable saying that the team became more productive at delivering payment approval changes. To tell whether we also saved money, I’d compare labor and agent costs across both quarters.</p>
 <p>How much credit does AI deserve? If we also automated permission tests that quarter, the comparison alone can’t tell us how much time each improvement saved.</p>
-<p>However we divided the work into PRs, one result would still stand. The team could deliver four comparable changes in the time it used to take to deliver three.</p>
+<p>To estimate AI’s contribution, I’d compare similar changes completed with and without coding agents during the same period, using the same quality requirements. Where possible, I’d randomly assign which requests get agent assistance.</p>
+<p>Whether we implemented each change in one PR or five, the result would be the same. The team could deliver four comparable changes in the time it used to take to deliver three.</p>
 <p>AI may be making us more productive while making some of our traditional productivity metrics less comparable.</p>
 </div></section>
 			<!-- related-reading:start -->

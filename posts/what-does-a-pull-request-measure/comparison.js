@@ -33,7 +33,6 @@ function updateApproval() {
   get('reads').textContent = balance ? 3 : 2;
   get('exits').textContent = balance ? 2 : 1;
   get('score').textContent = balance ? 7 : 5;
-  get('changed').textContent = balance ? 2 : 0;
   document.querySelectorAll('#approval .extra').forEach(item => item.hidden = !balance);
   const reasons = [];
   if (split) reasons.push('Five PRs still implement one approval.');
